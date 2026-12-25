@@ -7,73 +7,230 @@
   <script src="https://telegram.org/js/telegram-web-app.js"></script>
   <style>
     :root {
-      --bg: #0c0b09;
-      --card: #161410;
+      --bg: #0c0c0f;
+      --card: #15151b;
+      --card-2: #1c1c24;
       --gold: #d4af37;
       --gold-soft: rgba(212, 175, 55, 0.16);
-      --text: #f6f2e9;
-      --muted: #a99f8c;
-      --border: rgba(212, 175, 55, 0.28);
+      --text: #f5f5f7;
+      --muted: #9a9aa6;
+      --border: rgba(255, 255, 255, 0.08);
     }
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
-    body { background: var(--bg); color: var(--text); padding: 14px 14px 92px; }
-    .top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
-    .brand { font-weight: 800; letter-spacing: 1px; color: var(--gold); font-size: 16px; }
-    .pill { background: var(--gold-soft); border: 1px solid var(--border); color: var(--gold); padding: 6px 10px; border-radius: 999px; font-size: 12px; font-weight: 700; }
-    .cats { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 8px; margin-bottom: 12px; }
-    .cat { background: var(--card); border: 1px solid var(--border); color: var(--muted); padding: 7px 12px; border-radius: 999px; font-size: 13px; white-space: nowrap; cursor: pointer; }
-    .cat.active { background: var(--gold); color: #12100b; font-weight: 700; border-color: var(--gold); }
-    .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-    .item { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 10px; display: flex; flex-direction: column; gap: 6px; }
-    .badge { align-self: flex-start; font-size: 10px; font-weight: 700; padding: 2px 7px; border-radius: 6px; background: var(--gold-soft); color: var(--gold); }
-    .title { font-size: 14px; font-weight: 700; }
-    .sub { font-size: 12px; color: var(--muted); }
-    .sizes { display: flex; gap: 4px; flex-wrap: wrap; }
-    .sz { font-size: 11px; padding: 3px 6px; border-radius: 6px; border: 1px solid var(--border); color: var(--muted); cursor: pointer; }
-    .sz.active { background: var(--gold); color: #12100b; font-weight: 700; }
-    .row { display: flex; justify-content: space-between; align-items: center; margin-top: auto; padding-top: 4px; }
-    .price { font-weight: 800; color: var(--gold); font-size: 14px; }
-    .btn { background: var(--gold); color: #12100b; border: none; border-radius: 10px; padding: 7px 11px; font-weight: 800; cursor: pointer; }
-    .cart-bar { position: fixed; left: 0; right: 0; bottom: 0; background: #14120d; border-top: 1px solid var(--border); padding: 12px 14px; display: flex; justify-content: space-between; align-items: center; gap: 10px; }
-    .checkout { background: var(--gold); color: #12100b; border: none; border-radius: 12px; padding: 11px 16px; font-weight: 800; cursor: pointer; }
-    .info { font-size: 12px; color: var(--muted); }
-    .info strong { color: var(--text); font-size: 14px; }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 16px 14px 96px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+    }
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+      padding: 12px 14px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, #1b170e, #121216);
+      border: 1px solid rgba(212, 175, 55, 0.35);
+    }
+    .brand { font-weight: 800; letter-spacing: 0.06em; font-size: 15px; color: var(--gold); }
+    .sub-brand { font-size: 11px; color: var(--muted); margin-top: 2px; }
+    .cats {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 10px;
+      margin-bottom: 10px;
+    }
+    .cat {
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      padding: 7px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      white-space: nowrap;
+      cursor: pointer;
+    }
+    .cat.active {
+      background: var(--gold);
+      color: #111;
+      border-color: var(--gold);
+      font-weight: 700;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+    .item {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 11px;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+    .badge {
+      display: inline-block;
+      align-self: flex-start;
+      font-size: 10px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 6px;
+      background: var(--gold-soft);
+      color: var(--gold);
+    }
+    .title { font-size: 13px; font-weight: 700; line-height: 1.25; }
+    .sub { font-size: 11px; color: var(--muted); }
+    .label { font-size: 10px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
+    .sizes, .colors { display: flex; flex-wrap: wrap; gap: 5px; }
+    .sz, .col {
+      font-size: 11px;
+      padding: 3px 7px;
+      border-radius: 7px;
+      border: 1px solid var(--border);
+      background: var(--card-2);
+      color: var(--text);
+      cursor: pointer;
+    }
+    .sz.active, .col.active {
+      border-color: var(--gold);
+      background: var(--gold-soft);
+      color: var(--gold);
+      font-weight: 700;
+    }
+    .row {
+      margin-top: auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-top: 4px;
+    }
+    .price { font-weight: 800; font-size: 14px; color: var(--gold); }
+    .btn {
+      border: none;
+      border-radius: 9px;
+      background: var(--gold);
+      color: #111;
+      font-weight: 800;
+      font-size: 15px;
+      width: 34px;
+      height: 30px;
+      cursor: pointer;
+    }
+    .footer {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      padding: 12px 14px;
+      background: rgba(12, 12, 15, 0.96);
+      backdrop-filter: blur(10px);
+      border-top: 1px solid var(--border);
+      display: flex;
+      gap: 10px;
+      align-items: center;
+    }
+    .summary { flex: 1; font-size: 12px; }
+    .summary strong { color: var(--gold); font-size: 14px; }
+    .checkout {
+      border: none;
+      border-radius: 12px;
+      background: var(--gold);
+      color: #111;
+      font-weight: 800;
+      font-size: 13px;
+      padding: 11px 16px;
+      cursor: pointer;
+    }
+    .checkout:disabled { opacity: 0.45; cursor: not-allowed; }
   </style>
 </head>
 <body>
-  <div class="top">
-    <div class="brand">ZEWIX | SHOP | MODE.PL</div>
-    <div class="pill" id="bonusBadge">Бонусы: 20 zł</div>
+  <div class="header">
+    <div>
+      <div class="brand">ZEWIX | SHOP | MODE.PL</div>
+      <div class="sub-brand">InPost PL · Бесплатно от 150 zł</div>
+    </div>
   </div>
 
   <div class="cats" id="cats"></div>
   <div class="grid" id="grid"></div>
 
-  <div class="cart-bar">
-    <div class="info">
-      <div id="deliveryHint">InPost: от 150 zł бесплатно</div>
-      <strong>Итого: <span id="total">0</span> zł (<span id="count">0</span> шт.)</strong>
-    </div>
-    <button class="checkout" id="checkoutBtn">Оформить</button>
+  <div class="footer">
+    <div class="summary" id="summary">Корзина пуста</div>
+    <button class="checkout" id="checkoutBtn" disabled>Оформить</button>
   </div>
 
   <script>
     const tg = window.Telegram?.WebApp;
-    if (tg) { tg.expand(); }
+    if (tg) {
+      tg.ready();
+      tg.expand();
+    }
 
     const categories = ["Все", "Худи", "Куртки", "Штаны", "Обувь", "Аксессуары"];
+
     const products = [
-      { id: 1, name: "Stone Hoodie", cat: "Худи", price: 220, badge: "НОВИНКА", sizes: ["S","M","L","XL"] },
-      { id: 2, name: "Puffer Jacket", cat: "Куртки", price: 390, badge: "ХИТ", sizes: ["M","L","XL"] },
-      { id: 3, name: "Cargo Pants", cat: "Штаны", price: 180, badge: "-15%", sizes: ["S","M","L"] },
-      { id: 4, name: "Runner Sneakers", cat: "Обувь", price: 310, badge: "ЭКСКЛЮЗИВ", sizes: ["41","42","43","44"] },
-      { id: 5, name: "Beanie Gold", cat: "Аксессуары", price: 75, badge: "В НАЛИЧИИ", sizes: ["ONE"] },
+      {
+        id: 1,
+        name: "Stone Hoodie",
+        cat: "Худи",
+        price: 220,
+        badge: "НОВИНКА",
+        colors: ["Чёрный", "Графит", "Золото"],
+        sizes: ["S", "M", "L", "XL"]
+      },
+      {
+        id: 2,
+        name: "Puffer Jacket",
+        cat: "Куртки",
+        price: 390,
+        badge: "ХИТ",
+        colors: ["Чёрный", "Тёмно-серый"],
+        sizes: ["M", "L", "XL"]
+      },
+      {
+        id: 3,
+        name: "Cargo Pants",
+        cat: "Штаны",
+        price: 180,
+        badge: "-15%",
+        colors: ["Чёрный", "Олива"],
+        sizes: ["S", "M", "L"]
+      },
+      {
+        id: 4,
+        name: "Runner Sneakers",
+        cat: "Обувь",
+        price: 310,
+        badge: "ЭКСКЛЮЗИВ",
+        colors: ["Чёрный", "Белый", "Золото"],
+        sizes: ["41", "42", "43", "44"]
+      },
+      {
+        id: 5,
+        name: "Beanie Gold",
+        cat: "Аксессуары",
+        price: 75,
+        badge: "В НАЛИЧИИ",
+        colors: ["Чёрный", "Золото"],
+        sizes: ["ONE SIZE"]
+      }
     ];
 
     let activeCat = "Все";
     const selectedSize = {};
+    const selectedColor = {};
     const cart = {};
-    products.forEach(p => selectedSize[p.id] = p.sizes[0]);
+
+    products.forEach(p => {
+      selectedSize[p.id] = p.sizes[0];
+      selectedColor[p.id] = p.colors[0];
+    });
 
     function renderCats() {
       const el = document.getElementById("cats");
@@ -82,7 +239,11 @@
         const b = document.createElement("button");
         b.className = "cat" + (c === activeCat ? " active" : "");
         b.textContent = c;
-        b.onclick = () => { activeCat = c; renderCats(); renderGrid(); };
+        b.onclick = () => {
+          activeCat = c;
+          renderCats();
+          renderGrid();
+        };
         el.appendChild(b);
       });
     }
@@ -90,62 +251,108 @@
     function renderGrid() {
       const el = document.getElementById("grid");
       el.innerHTML = "";
-      products.filter(p => activeCat === "Все" || p.cat === activeCat).forEach(p => {
+      const list = products.filter(p => activeCat === "Все" || p.cat === activeCat);
+
+      list.forEach(p => {
         const card = document.createElement("div");
         card.className = "item";
         card.innerHTML = `
           <div class="badge">${p.badge}</div>
           <div class="title">${p.name}</div>
           <div class="sub">${p.cat} · InPost PL</div>
+          <div class="label">Цвет</div>
+          <div class="colors"></div>
+          <div class="label">Размер</div>
           <div class="sizes"></div>
           <div class="row">
             <div class="price">${p.price} zł</div>
-            <button class="btn">+</button>
+            <button class="btn" type="button">+</button>
           </div>
         `;
+
+        const colBox = card.querySelector(".colors");
+        p.colors.forEach(col => {
+          const cb = document.createElement("span");
+          cb.className = "col" + (selectedColor[p.id] === col ? " active" : "");
+          cb.textContent = col;
+          cb.onclick = () => {
+            selectedColor[p.id] = col;
+            renderGrid();
+          };
+          colBox.appendChild(cb);
+        });
+
         const szBox = card.querySelector(".sizes");
-        p.sizes.forEach(s => {
+        p.sizes.forEach(sz => {
           const sb = document.createElement("span");
-          sb.className = "sz" + (selectedSize[p.id] === s ? " active" : "");
-          sb.textContent = s;
-          sb.onclick = () => { selectedSize[p.id] = s; renderGrid(); };
+          sb.className = "sz" + (selectedSize[p.id] === sz ? " active" : "");
+          sb.textContent = sz;
+          sb.onclick = () => {
+            selectedSize[p.id] = sz;
+            renderGrid();
+          };
           szBox.appendChild(sb);
         });
+
         card.querySelector(".btn").onclick = () => {
-          const key = `${p.id}_${selectedSize[p.id]}`;
-          cart[key] = cart[key] ? { ...cart[key], qty: cart[key].qty + 1 } : { id: p.id, name: p.name, size: selectedSize[p.id], price: p.price, qty: 1 };
-          renderCart();
+          const size = selectedSize[p.id];
+          const color = selectedColor[p.id];
+          const key = `${p.id}__${size}__${color}`;
+          if (!cart[key]) {
+            cart[key] = {
+              id: p.id,
+              name: p.name,
+              size,
+              color,
+              price: p.price,
+              qty: 0
+            };
+          }
+          cart[key].qty += 1;
+          renderFooter();
         };
+
         el.appendChild(card);
       });
     }
 
-    function renderCart() {
-      const items = Object.values(cart);
-      const count = items.reduce((a, x) => a + x.qty, 0);
-      const sum = items.reduce((a, x) => a + x.price * x.qty, 0);
-      const delivery = sum === 0 || sum >= 150 ? 0 : 17;
-      document.getElementById("count").textContent = count;
-      document.getElementById("total").textContent = sum + delivery;
-      document.getElementById("deliveryHint").textContent =
-        sum === 0 ? "InPost: от 150 zł бесплатно" :
-        delivery === 0 ? "InPost: бесплатно" : `InPost: +${delivery} zł`;
+    function getCartItems() {
+      return Object.values(cart).filter(x => x.qty > 0);
+    }
+
+    function renderFooter() {
+      const items = getCartItems();
+      const summary = document.getElementById("summary");
+      const btn = document.getElementById("checkoutBtn");
+
+      if (!items.length) {
+        summary.innerHTML = "Корзина пуста";
+        btn.disabled = true;
+        return;
+      }
+
+      const qtySum = items.reduce((acc, x) => acc + x.qty, 0);
+      const sum = items.reduce((acc, x) => acc + x.price * x.qty, 0);
+      const delivery = sum >= 150 ? 0 : 17;
+      summary.innerHTML = `${qtySum} шт. · <strong>${sum + delivery} zł</strong> (InPost: ${delivery === 0 ? "0 zł" : "17 zł"})`;
+      btn.disabled = false;
     }
 
     document.getElementById("checkoutBtn").onclick = () => {
-      const items = Object.values(cart);
-      if (!items.length) return alert("Корзина пустая");
-      const payload = JSON.stringify({ shop: "ZEWIX | SHOP | MODE.PL", items });
-      if (tg?.sendData) {
+      const items = getCartItems();
+      if (!items.length) return;
+      const payload = JSON.stringify({ items });
+
+      if (tg && typeof tg.sendData === "function") {
         tg.sendData(payload);
       } else {
-        alert("Заказ сформирован:\n" + payload);
+        alert("Открой витрину внутри Telegram-бота, чтобы отправить заказ.");
       }
     };
 
     renderCats();
     renderGrid();
-    renderCart();
+    renderFooter();
   </script>
 </body>
 </html>
