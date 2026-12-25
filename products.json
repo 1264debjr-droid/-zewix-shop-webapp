@@ -1,0 +1,109 @@
+[
+  {
+    "id": "fred-perry-tracksuit-black",
+    "title": "Костюм Fred Perry",
+    "price_pln": 320,
+    "sizes": ["S", "M", "L", "XL"],
+    "category": "sets",
+    "color": "чёрный",
+    "image": "assets/products/fred-perry-tracksuit-black.jpg",
+    "note": "Кофта / штаны отдельно: 180 zł"
+  },
+  {
+    "id": "stussy-puffer-black",
+    "title": "Пуховая куртка STÜSSY",
+    "price_pln": 360,
+    "sizes": ["M", "L", "XL", "XXL"],
+    "category": "jackets",
+    "color": "чёрный",
+    "image": "assets/products/stussy-puffer-black.jpg",
+    "note": "Подкладка: розовая или серая, фурнитура YKK"
+  },
+  {
+    "id": "nike-tech-fleece-paris",
+    "title": "Костюм Nike Tech Fleece PARIS",
+    "price_pln": 385,
+    "sizes": ["S", "M", "L", "XL", "XXL"],
+    "category": "sets",
+    "color": "чёрный",
+    "image": "assets/products/nike-tech-fleece-paris.jpg"
+  },
+  {
+    "id": "burberry-bag-black",
+    "title": "Сумка Burberry",
+    "price_pln": 220,
+    "sizes": ["ONE SIZE"],
+    "category": "accessories",
+    "color": "чёрный",
+    "image": "assets/products/burberry-bag-black.jpg",
+    "note": "2 шт — 187 zł за каждую"
+  },
+  {
+    "id": "burberry-belt-120",
+    "title": "Ремень Burberry",
+    "price_pln": 145,
+    "sizes": ["120 cm"],
+    "category": "accessories",
+    "color": "чёрный",
+    "image": "assets/products/burberry-belt-120.jpg",
+    "note": "+15 zł доставка; 2 шт — 250 zł"
+  },
+  {
+    "id": "moncler-maya-black",
+    "title": "Kurtka MONCLER MAYA",
+    "price_pln": 360,
+    "sizes": ["S", "M", "L", "XL", "XXL"],
+    "category": "jackets",
+    "color": "чёрный",
+    "image": "assets/products/moncler-maya-black.jpg",
+    "note": "Отстёгиваемый капюшон"
+  },
+  {
+    "id": "cp-company-zip-hoodie-olive",
+    "title": "ZIP HOODIE C.P. COMPANY",
+    "price_pln": 295,
+    "sizes": [],
+    "category": "hoodies",
+    "color": "оливковый",
+    "image": "assets/products/cp-company-zip-hoodie-olive.jpg",
+    "note": "Доставка 4–10 дней"
+  },
+  {
+    "id": "stone-island-golf-black",
+    "title": "STONE ISLAND GOLF",
+    "price_pln": 270,
+    "sizes": ["S", "M", "L", "XL"],
+    "category": "sweaters",
+    "color": "чёрный",
+    "image": "assets/products/stone-island-golf-black.jpg",
+    "note": "Трикотаж, Certilogo"
+  },
+  {
+    "id": "stone-island-cardigan",
+    "title": "Stone Island Cardigan",
+    "price_pln": 235,
+    "sizes": ["S", "M", "L", "XL"],
+    "category": "sweaters",
+    "image": "assets/products/stone-island-cardigan.jpg",
+    "note": "Доставка 4–10 дней"
+  },
+  {
+    "id": "stone-island-zip-hoodie",
+    "title": "Stone Island Zip-Up Hoodie",
+    "price_pln": 250,
+    "sizes": ["S", "M", "L", "XL", "XXL"],
+    "category": "hoodies",
+    "image": "assets/products/stone-island-zip-hoodie.jpg",
+    "note": "DPD, InPost, Poczta Polska, DHL, Orlen Paczka"
+  },
+  {
+    "id": "nike-nylon-joggers",
+    "title": "Nike Nylon Joggers",
+    "price_pln": 179,
+    "sizes": ["S", "M", "L", "XL", "XXL"],
+    "category": "pants",
+    "color": "Black and Blue",
+    "image": "assets/products/nike-track-pants-navy-red.jpg",
+    "note": "Доставка 4–10 дней"
+  }
+]
