@@ -3,116 +3,175 @@
     "id": "burberry-belt-black",
     "title": "Ремень Burberry",
     "price_pln": 180,
-    "sizes": ["ONE SIZE"],
     "category": "accessories",
     "color": "чёрный",
-    "image": "./4927.jpg"
+    "image": "./4927.jpg",
+    "stock": {
+      "ONE SIZE": 5
+    }
   },
   {
     "id": "burberry-bag-black",
     "title": "Сумка Burberry",
     "price_pln": 240,
-    "sizes": ["ONE SIZE"],
     "category": "accessories",
     "color": "чёрный",
-    "image": "./4928.jpg"
+    "image": "./4928.jpg",
+    "stock": {
+      "ONE SIZE": 5
+    }
   },
   {
     "id": "nike-tech-fleece-pants",
     "title": "Штаны Nike Tech Fleece PARIS",
     "price_pln": 190,
-    "sizes": ["S"1, "M"0, "L", "XL", "XXL"],
     "category": "pants",
     "color": "чёрный",
-    "image": "./4929.jpg"
+    "image": "./4929.jpg",
+    "stock": {
+      "S": 5,
+      "M": 5,
+      "L": 5,
+      "XL": 5,
+      "XXL": 0
+    }
   },
   {
     "id": "nike-tech-fleece-hoodie",
     "title": "Кофта Nike Tech Fleece PARIS",
     "price_pln": 210,
-    "sizes": ["S", "M", "L", "XL", "XXL"],
     "category": "hoodies",
     "color": "чёрный",
-    "image": "./4930.jpg"
+    "image": "./4930.jpg",
+    "stock": {
+      "S": 5,
+      "M": 5,
+      "L": 5,
+      "XL": 5,
+      "XXL": 0
+    }
   },
   {
     "id": "fred-perry-tracksuit-black",
     "title": "Костюм Fred Perry",
     "price_pln": 320,
-    "sizes": ["S", "M", "L", "XL"],
     "category": "sets",
     "color": "чёрный",
     "image": "./4931.jpg",
-    "note": "Кофта / штаны отдельно: 180 zł"
+    "note": "Кофта / штаны отдельно: 180 zł",
+    "stock": {
+      "S": 5,
+      "M": 5,
+      "L": 5,
+      "XL": 5
+    }
   },
   {
     "id": "stussy-puffer-black",
     "title": "Пуховая куртка STÜSSY",
     "price_pln": 360,
-    "sizes": ["M", "L", "XL", "XXL"],
     "category": "jackets",
     "color": "чёрный",
     "image": "./4932.jpg",
-    "note": "Подкладка: розовая или серая, фурнитура YKK"
+    "note": "Подкладка: розовая или серая, фурнитура YKK",
+    "stock": {
+      "M": 5,
+      "L": 5,
+      "XL": 5,
+      "XXL": 0
+    }
   },
   {
     "id": "moncler-maya-black",
     "title": "Kurtka MONCLER MAYA",
     "price_pln": 360,
-    "sizes": ["S", "M", "L", "XL", "XXL"],
     "category": "jackets",
     "color": "чёрный",
     "image": "./4933.jpg",
-    "note": "Отстёгиваемый капюшон"
+    "note": "Отстёгиваемый капюшон",
+    "stock": {
+      "S": 5,
+      "M": 5,
+      "L": 5,
+      "XL": 5,
+      "XXL": 0
+    }
   },
   {
     "id": "cp-company-zip-hoodie-olive",
     "title": "ZIP HOODIE C.P. COMPANY",
     "price_pln": 295,
-    "sizes": ["S", "M", "L", "XL"],
     "category": "hoodies",
     "color": "оливковый",
     "image": "./4934.jpg",
-    "note": "Доставка 4-10 дней"
+    "note": "Доставка 4-10 дней",
+    "stock": {
+      "S": 5,
+      "M": 5,
+      "L": 5,
+      "XL": 5
+    }
   },
   {
     "id": "stone-island-golf-black",
     "title": "STONE ISLAND GOLF",
     "price_pln": 270,
-    "sizes": ["S", "M", "L", "XL"],
     "category": "sweaters",
     "color": "чёрный",
     "image": "./4935.jpg",
-    "note": "Трикотаж, Certilogo"
+    "note": "Трикотаж, Certilogo",
+    "stock": {
+      "S": 5,
+      "M": 5,
+      "L": 5,
+      "XL": 5
+    }
   },
   {
     "id": "stone-island-cardigan",
     "title": "Stone Island Cardigan",
     "price_pln": 235,
-    "sizes": ["S", "M", "L", "XL"],
     "category": "sweaters",
     "color": "чёрный",
     "image": "./4936.jpg",
-    "note": "Доставка 4-10 дней"
+    "note": "Доставка 4-10 дней",
+    "stock": {
+      "S": 5,
+      "M": 5,
+      "L": 5,
+      "XL": 5
+    }
   },
   {
     "id": "stone-island-zip-hoodie",
     "title": "Stone Island Zip-Up Hoodie",
     "price_pln": 250,
-    "sizes": ["S", "M", "L", "XL", "XXL"],
     "category": "hoodies",
     "color": "чёрный",
     "image": "./4937.jpg",
-    "note": "DPD, InPost, Poczta Polska, DHL, Orlen Paczka"
+    "note": "DPD, InPost, Poczta Polska, DHL, Orlen Paczka",
+    "stock": {
+      "S": 5,
+      "M": 5,
+      "L": 5,
+      "XL": 5,
+      "XXL": 0
+    }
   },
   {
     "id": "nike-nylon-joggers",
     "title": "Nike Nylon Joggers",
     "price_pln": 179,
-    "sizes": ["S", "M", "L", "XL", "XXL"],
     "category": "pants",
     "color": "Black and Blue",
     "image": "./4938.jpg",
-    "note": "Доставка 4-10 дней"
+    "note": "Доставка 4-10 дней",
+    "stock": {
+      "S": 5,
+      "M": 5,
+      "L": 5,
+      "XL": 5,
+      "XXL": 0
+    }
   }
 ]
