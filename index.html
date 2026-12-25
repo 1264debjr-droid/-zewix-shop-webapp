@@ -19,162 +19,209 @@
     * { box-sizing: border-box; }
     body {
       margin: 0;
-      padding: 16px 14px 96px;
+      padding: 14px 12px 104px;
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       background: var(--bg);
       color: var(--text);
     }
-    .header {
+    .topbar {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-bottom: 14px;
-      padding: 12px 14px;
+      gap: 10px;
+      margin-bottom: 10px;
+      padding: 11px 13px;
       border-radius: 14px;
       background: linear-gradient(135deg, #1b170e, #121216);
       border: 1px solid rgba(212, 175, 55, 0.35);
     }
-    .brand { font-weight: 800; letter-spacing: 0.06em; font-size: 15px; color: var(--gold); }
-    .sub-brand { font-size: 11px; color: var(--muted); margin-top: 2px; }
-    .cats {
-      display: flex;
-      gap: 8px;
-      overflow-x: auto;
-      padding-bottom: 10px;
-      margin-bottom: 10px;
+    .brand { font-weight: 800; letter-spacing: 0.05em; font-size: 14px; color: var(--gold); }
+    .cart-pill {
+      border: 1px solid rgba(212, 175, 55, 0.45);
+      background: var(--gold-soft);
+      color: var(--gold);
+      border-radius: 999px;
+      padding: 6px 11px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
     }
+    .toolbar { display: flex; gap: 8px; margin-bottom: 10px; }
+    .select {
+      flex: 1;
+      background: var(--card);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px 10px;
+      font-size: 12px;
+    }
+    .cats { display: flex; gap: 7px; overflow-x: auto; padding-bottom: 8px; margin-bottom: 10px; }
     .cat {
       border: 1px solid var(--border);
       background: var(--card);
       color: var(--text);
-      padding: 7px 12px;
+      padding: 6px 11px;
       border-radius: 999px;
       font-size: 12px;
       white-space: nowrap;
       cursor: pointer;
     }
-    .cat.active {
-      background: var(--gold);
-      color: #111;
-      border-color: var(--gold);
-      font-weight: 700;
-    }
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 10px;
-    }
+    .cat.active { background: var(--gold); color: #111; border-color: var(--gold); font-weight: 700; }
+    .meta-line { font-size: 12px; color: var(--muted); margin-bottom: 10px; font-weight: 700; }
+    .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
     .item {
       background: var(--card);
       border: 1px solid var(--border);
       border-radius: 14px;
-      padding: 11px;
+      padding: 10px;
       display: flex;
       flex-direction: column;
       gap: 7px;
     }
     .thumb {
       width: 100%;
-      aspect-ratio: 4 / 3;
-      object-fit: cover;
-      border-radius: 10px;
+      aspect-ratio: 1 / 1;
+      border-radius: 11px;
       background: var(--card-2);
       border: 1px solid var(--border);
-    }
-    .badge {
-      display: inline-block;
-      align-self: flex-start;
-      font-size: 10px;
-      font-weight: 700;
-      padding: 2px 7px;
-      border-radius: 6px;
-      background: var(--gold-soft);
-      color: var(--gold);
-    }
-    .title { font-size: 13px; font-weight: 700; line-height: 1.25; }
-    .sub { font-size: 11px; color: var(--muted); }
-    .note { font-size: 10px; color: var(--muted); line-height: 1.3; }
-    .label { font-size: 10px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
-    .sizes, .colors { display: flex; flex-wrap: wrap; gap: 5px; }
-    .sz, .col {
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--muted);
       font-size: 11px;
-      padding: 3px 7px;
-      border-radius: 7px;
-      border: 1px solid var(--border);
+      position: relative;
+    }
+    .thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .badge {
+      position: absolute;
+      top: 7px;
+      left: 7px;
+      font-size: 9px;
+      font-weight: 800;
+      padding: 2px 6px;
+      border-radius: 6px;
+      background: rgba(12, 12, 15, 0.85);
+      color: var(--gold);
+      border: 1px solid rgba(212, 175, 55, 0.4);
+    }
+    .title { font-size: 12px; font-weight: 800; line-height: 1.25; }
+    .variant-select {
+      width: 100%;
       background: var(--card-2);
       color: var(--text);
-      cursor: pointer;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 6px 8px;
+      font-size: 11px;
     }
-    .sz.active, .col.active {
-      border-color: var(--gold);
-      background: var(--gold-soft);
-      color: var(--gold);
-      font-weight: 700;
+    .price { font-size: 15px; font-weight: 800; color: var(--gold); }
+    .tiers { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px; }
+    .tier {
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      padding: 4px 5px;
+      text-align: center;
+      line-height: 1.15;
     }
-    .row {
+    .tier b { display: block; font-size: 9px; color: var(--muted); font-weight: 600; }
+    .tier span { font-size: 10px; font-weight: 700; color: var(--text); }
+    .add-btn {
       margin-top: auto;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding-top: 4px;
-    }
-    .price { font-weight: 800; font-size: 14px; color: var(--gold); }
-    .btn {
+      width: 100%;
       border: none;
-      border-radius: 9px;
+      border-radius: 10px;
       background: var(--gold);
       color: #111;
       font-weight: 800;
-      font-size: 15px;
-      width: 34px;
-      height: 30px;
+      font-size: 12px;
+      padding: 9px 8px;
       cursor: pointer;
     }
+    .qty-row { margin-top: auto; display: flex; align-items: center; gap: 5px; }
+    .btn-q, .btn-del {
+      border: 1px solid var(--border);
+      background: var(--card-2);
+      color: var(--text);
+      border-radius: 8px;
+      height: 32px;
+      min-width: 32px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .btn-q.gold { background: var(--gold); color: #111; border-color: var(--gold); }
+    .qty-val { flex: 1; text-align: center; font-size: 12px; font-weight: 800; }
+
+    .drawer {
+      position: fixed;
+      left: 0; right: 0; bottom: 64px;
+      max-height: 58vh;
+      overflow-y: auto;
+      background: #121218;
+      border-top: 1px solid rgba(212, 175, 55, 0.4);
+      padding: 12px 14px;
+      display: none;
+      z-index: 25;
+    }
+    .drawer.open { display: block; }
+    .drawer-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; font-size: 13px; font-weight: 700; }
+    .cart-row { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 8px 0; border-bottom: 1px solid var(--border); font-size: 12px; }
+    .cart-sub { color: var(--muted); font-size: 10px; }
+
     .footer {
       position: fixed;
-      left: 0;
-      right: 0;
-      bottom: 0;
-      padding: 12px 14px;
-      background: rgba(12, 12, 15, 0.96);
-      backdrop-filter: blur(10px);
+      left: 0; right: 0; bottom: 0;
+      padding: 11px 14px;
+      background: rgba(12, 12, 15, 0.97);
       border-top: 1px solid var(--border);
       display: flex;
       gap: 10px;
       align-items: center;
+      z-index: 30;
     }
-    .summary { flex: 1; font-size: 12px; }
+    .summary { flex: 1; font-size: 12px; cursor: pointer; }
     .summary strong { color: var(--gold); font-size: 14px; }
     .checkout {
       border: none;
-      border-radius: 12px;
+      border-radius: 11px;
       background: var(--gold);
       color: #111;
       font-weight: 800;
       font-size: 13px;
-      padding: 11px 16px;
+      padding: 10px 16px;
       cursor: pointer;
     }
     .checkout:disabled { opacity: 0.45; cursor: not-allowed; }
-    .empty {
-      grid-column: 1 / -1;
-      text-align: center;
-      color: var(--muted);
-      padding: 24px 12px;
-      font-size: 13px;
-    }
   </style>
 </head>
 <body>
-  <div class="header">
-    <div>
-      <div class="brand">ZEWIX | SHOP | MODE.PL</div>
-      <div class="sub-brand">InPost PL · Бесплатно от 150 zł</div>
-    </div>
+  <div class="topbar">
+    <div class="brand">ZEWIX | SHOP | MODE.PL</div>
+    <button class="cart-pill" id="topCartBtn" type="button">Корзина · 0</button>
+  </div>
+
+  <div class="toolbar">
+    <select class="select" id="sortSelect">
+      <option value="default">Популярные</option>
+      <option value="price_asc">Сначала дешевле</option>
+      <option value="price_desc">Сначала дороже</option>
+    </select>
   </div>
 
   <div class="cats" id="cats"></div>
+  <div class="meta-line" id="countLine">0 товаров</div>
   <div class="grid" id="grid"></div>
+
+  <div class="drawer" id="drawer">
+    <div class="drawer-head">
+      <span>Корзина</span>
+      <button class="btn-del" id="clearCartBtn" style="padding:0 10px;font-size:11px;" type="button">Очистить</button>
+    </div>
+    <div id="cartList"></div>
+  </div>
 
   <div class="footer">
     <div class="summary" id="summary">Корзина пуста</div>
@@ -183,229 +230,225 @@
 
   <script>
     const tg = window.Telegram?.WebApp;
-    if (tg) {
-      tg.ready();
-      tg.expand();
-    }
+    if (tg) { tg.ready(); tg.expand(); }
 
     const CAT_LABELS = {
-      sets: "Костюмы",
-      jackets: "Куртки",
-      hoodies: "Худи",
-      sweaters: "Свитеры",
-      pants: "Штаны",
-      accessories: "Аксессуары",
-      shoes: "Обувь"
+      sets: "Костюмы", jackets: "Куртки", hoodies: "Худи",
+      sweaters: "Свитеры", pants: "Штаны", accessories: "Аксессуары", shoes: "Обувь"
     };
 
-    const fallbackProducts = [
-      {
-        id: "stone-hoodie",
-        title: "Stone Hoodie",
-        category: "hoodies",
-        price_pln: 220,
-        color: "Чёрный / Графит / Золото",
-        sizes: ["S", "M", "L", "XL"],
-        image: ""
-      }
-    ];
-
     let products = [];
-    let categories = ["Все"];
     let activeCat = "Все";
-    const selectedSize = {};
-    const selectedColor = {};
+    let sortMode = "default";
+    let drawerOpen = false;
+    const selectedVariant = {};
     const cart = {};
 
-    function normalizeProduct(raw, idx) {
-      const catKey = raw.category || raw.cat || "other";
-      const catLabel = CAT_LABELS[catKey] || catKey;
-      const colorList = Array.isArray(raw.colors) && raw.colors.length
-        ? raw.colors
-        : (raw.color ? [String(raw.color)] : ["Стандарт"]);
-      const sizeList = Array.isArray(raw.sizes) && raw.sizes.length
-        ? raw.sizes
-        : ["ONE SIZE"];
+    function normalize(raw, i) {
+      const cat = CAT_LABELS[raw.category || raw.cat] || raw.category || raw.cat || "Другое";
+      const basePrice = Number(raw.price_pln ?? raw.price ?? 0);
+      const variants = Array.isArray(raw.variants) && raw.variants.length
+        ? raw.variants
+        : (raw.sizes || ["ONE SIZE"]).map(s => `${raw.color || "Стандарт"} · ${s}`);
+      const tiers = Array.isArray(raw.tiers) && raw.tiers.length
+        ? raw.tiers.slice().sort((a, b) => a.qty - b.qty)
+        : [{ qty: 1, price: basePrice }];
 
       return {
-        id: raw.id ?? idx + 1,
+        id: String(raw.id ?? i + 1),
         title: raw.title || raw.name || "Товар",
-        cat: catLabel,
-        price: Number(raw.price_pln ?? raw.price ?? 0),
+        cat,
         badge: raw.badge || "В НАЛИЧИИ",
-        colors: colorList,
-        sizes: sizeList,
-        image: raw.image || "",
-        note: raw.note || ""
+        basePrice,
+        variants,
+        tiers,
+        image: raw.image || ""
       };
     }
 
-    function initSelections() {
-      const uniqueCats = Array.from(new Set(products.map(p => p.cat)));
-      categories = ["Все", ...uniqueCats];
-      if (!categories.includes(activeCat)) activeCat = "Все";
+    function unitPriceForQty(product, qty) {
+      let price = product.basePrice;
+      for (const t of product.tiers) {
+        if (qty >= t.qty) price = Number(t.price);
+      }
+      return price;
+    }
 
-      products.forEach(p => {
-        if (!selectedSize[p.id] || !p.sizes.includes(selectedSize[p.id])) {
-          selectedSize[p.id] = p.sizes[0];
-        }
-        if (!selectedColor[p.id] || !p.colors.includes(selectedColor[p.id])) {
-          selectedColor[p.id] = p.colors[0];
-        }
-      });
+    function setQty(key, product, variant, nextQty) {
+      if (nextQty <= 0) {
+        delete cart[key];
+      } else {
+        cart[key] = { key, id: product.id, title: product.title, variant, qty: nextQty, product };
+      }
+      renderGrid();
+      renderFooter();
     }
 
     function renderCats() {
+      const cats = ["Все", ...Array.from(new Set(products.map(p => p.cat)))];
       const el = document.getElementById("cats");
       el.innerHTML = "";
-      categories.forEach(c => {
+      cats.forEach(c => {
         const b = document.createElement("button");
         b.className = "cat" + (c === activeCat ? " active" : "");
         b.textContent = c;
-        b.onclick = () => {
-          activeCat = c;
-          renderCats();
-          renderGrid();
-        };
+        b.onclick = () => { activeCat = c; renderCats(); renderGrid(); };
         el.appendChild(b);
       });
     }
 
     function renderGrid() {
       const el = document.getElementById("grid");
-      el.innerHTML = "";
-      const list = products.filter(p => activeCat === "Все" || p.cat === activeCat);
+      let list = products.filter(p => activeCat === "Все" || p.cat === activeCat);
+      if (sortMode === "price_asc") list = list.slice().sort((a, b) => a.basePrice - b.basePrice);
+      if (sortMode === "price_desc") list = list.slice().sort((a, b) => b.basePrice - a.basePrice);
 
-      if (!list.length) {
-        el.innerHTML = `<div class="empty">Товаров в этой категории пока нет</div>`;
-        return;
-      }
+      document.getElementById("countLine").textContent = `${list.length} товаров`;
+      el.innerHTML = "";
 
       list.forEach(p => {
+        const variant = selectedVariant[p.id] || p.variants[0];
+        const key = `${p.id}__${variant}`;
+        const curQty = cart[key]?.qty || 0;
+        const unitPrice = unitPriceForQty(p, Math.max(1, curQty));
+
         const card = document.createElement("div");
         card.className = "item";
-        const imgHtml = p.image
-          ? `<img class="thumb" src="${p.image}" alt="${p.title}" loading="lazy" onerror="this.style.display='none'" />`
-          : "";
-        const noteHtml = p.note ? `<div class="note">${p.note}</div>` : "";
-
         card.innerHTML = `
-          ${imgHtml}
-          <div class="badge">${p.badge}</div>
-          <div class="title">${p.title}</div>
-          <div class="sub">${p.cat} · InPost PL</div>
-          ${noteHtml}
-          <div class="label">Цвет</div>
-          <div class="colors"></div>
-          <div class="label">Размер</div>
-          <div class="sizes"></div>
-          <div class="row">
-            <div class="price">${p.price} zł</div>
-            <button class="btn" type="button">+</button>
+          <div class="thumb">
+            <span class="badge">${p.badge}</span>
+            ${p.image ? `<img src="${p.image}" alt="${p.title}" loading="lazy" />` : "Нет фото"}
           </div>
+          <div class="title">${p.title}</div>
+          <select class="variant-select"></select>
+          <div class="price">${unitPrice} zł</div>
+          ${p.tiers.length > 1 ? `<div class="tiers">${p.tiers.map(t => `<div class="tier"><b>${t.qty} шт.</b><span>${t.price} zł</span></div>`).join("")}</div>` : ""}
+          <div class="action-slot"></div>
         `;
 
-        const colBox = card.querySelector(".colors");
-        p.colors.forEach(col => {
-          const cb = document.createElement("span");
-          cb.className = "col" + (selectedColor[p.id] === col ? " active" : "");
-          cb.textContent = col;
-          cb.onclick = () => {
-            selectedColor[p.id] = col;
-            renderGrid();
-          };
-          colBox.appendChild(cb);
-        });
+        const img = card.querySelector(".thumb img");
+        if (img) img.onerror = () => { img.replaceWith("Нет фото"); };
 
-        const szBox = card.querySelector(".sizes");
-        p.sizes.forEach(sz => {
-          const sb = document.createElement("span");
-          sb.className = "sz" + (selectedSize[p.id] === sz ? " active" : "");
-          sb.textContent = sz;
-          sb.onclick = () => {
-            selectedSize[p.id] = sz;
-            renderGrid();
-          };
-          szBox.appendChild(sb);
+        const sel = card.querySelector(".variant-select");
+        p.variants.forEach(v => {
+          const opt = document.createElement("option");
+          opt.value = v;
+          opt.textContent = v;
+          if (v === variant) opt.selected = true;
+          sel.appendChild(opt);
         });
+        sel.onchange = () => { selectedVariant[p.id] = sel.value; renderGrid(); };
 
-        card.querySelector(".btn").onclick = () => {
-          const size = selectedSize[p.id];
-          const color = selectedColor[p.id];
-          const key = `${p.id}__${size}__${color}`;
-          if (!cart[key]) {
-            cart[key] = {
-              id: p.id,
-              name: p.title,
-              size,
-              color,
-              price: p.price,
-              qty: 0
-            };
-          }
-          cart[key].qty += 1;
-          renderFooter();
-        };
+        const slot = card.querySelector(".action-slot");
+        if (curQty > 0) {
+          slot.innerHTML = `
+            <div class="qty-row">
+              <button class="btn-q dec" type="button">−</button>
+              <div class="qty-val">${curQty}</div>
+              <button class="btn-q gold inc" type="button">+</button>
+              <button class="btn-del del" type="button">×</button>
+            </div>
+          `;
+          slot.querySelector(".dec").onclick = () => setQty(key, p, variant, curQty - 1);
+          slot.querySelector(".inc").onclick = () => setQty(key, p, variant, curQty + 1);
+          slot.querySelector(".del").onclick = () => setQty(key, p, variant, 0);
+        } else {
+          slot.innerHTML = `<button class="add-btn" type="button">В корзину</button>`;
+          slot.querySelector(".add-btn").onclick = () => setQty(key, p, variant, 1);
+        }
 
         el.appendChild(card);
       });
     }
 
-    function getCartItems() {
-      return Object.values(cart).filter(x => x.qty > 0);
+    function cartSummary() {
+      const items = Object.values(cart).filter(x => x.qty > 0).map(x => {
+        const unitPrice = unitPriceForQty(x.product, x.qty);
+        return { id: x.id, name: x.title, variant: x.variant, qty: x.qty, price: unitPrice, total: unitPrice * x.qty, key: x.key };
+      });
+      const qtySum = items.reduce((s, x) => s + x.qty, 0);
+      const sum = items.reduce((s, x) => s + x.total, 0);
+      return { items, qtySum, sum };
     }
 
     function renderFooter() {
-      const items = getCartItems();
+      const { items, qtySum, sum } = cartSummary();
+      document.getElementById("topCartBtn").textContent = `Корзина · ${qtySum}`;
       const summary = document.getElementById("summary");
       const btn = document.getElementById("checkoutBtn");
+      const drawer = document.getElementById("drawer");
+      const listEl = document.getElementById("cartList");
 
       if (!items.length) {
+        drawerOpen = false;
+        drawer.classList.remove("open");
         summary.innerHTML = "Корзина пуста";
         btn.disabled = true;
         return;
       }
 
-      const qtySum = items.reduce((acc, x) => acc + x.qty, 0);
-      const sum = items.reduce((acc, x) => acc + x.price * x.qty, 0);
-      const delivery = sum >= 150 ? 0 : 17;
-      summary.innerHTML = `${qtySum} шт. · <strong>${sum + delivery} zł</strong> (InPost: ${delivery === 0 ? "0 zł" : "17 zł"})`;
+      summary.innerHTML = `${qtySum} шт. · <strong>${sum} zł</strong> ${drawerOpen ? "▾" : "▴"}`;
       btn.disabled = false;
+      drawer.classList.toggle("open", drawerOpen);
+      listEl.innerHTML = items.map(x => `
+        <div class="cart-row">
+          <div>
+            <div>${x.name}</div>
+            <div class="cart-sub">${x.variant} · ${x.price} zł/шт</div>
+          </div>
+          <div class="qty-row" style="margin:0;">
+            <button class="btn-q" data-k="${x.key}" data-a="dec" type="button">−</button>
+            <div class="qty-val" style="min-width:20px;">${x.qty}</div>
+            <button class="btn-q gold" data-k="${x.key}" data-a="inc" type="button">+</button>
+            <button class="btn-del" data-k="${x.key}" data-a="del" type="button">×</button>
+          </div>
+        </div>
+      `).join("");
+
+      listEl.querySelectorAll("button").forEach(b => {
+        const entry = cart[b.dataset.k];
+        if (!entry) return;
+        const a = b.dataset.a;
+        b.onclick = () => {
+          if (a === "dec") setQty(entry.key, entry.product, entry.variant, entry.qty - 1);
+          if (a === "inc") setQty(entry.key, entry.product, entry.variant, entry.qty + 1);
+          if (a === "del") setQty(entry.key, entry.product, entry.variant, 0);
+        };
+      });
     }
 
+    document.getElementById("sortSelect").onchange = e => { sortMode = e.target.value; renderGrid(); };
+    document.getElementById("topCartBtn").onclick = () => { if (cartSummary().items.length) { drawerOpen = !drawerOpen; renderFooter(); } };
+    document.getElementById("summary").onclick = () => { if (cartSummary().items.length) { drawerOpen = !drawerOpen; renderFooter(); } };
+    document.getElementById("clearCartBtn").onclick = () => { Object.keys(cart).forEach(k => delete cart[k]); renderGrid(); renderFooter(); };
     document.getElementById("checkoutBtn").onclick = () => {
-      const items = getCartItems();
+      const { items, sum } = cartSummary();
       if (!items.length) return;
-      const payload = JSON.stringify({ items });
-
-      if (tg && typeof tg.sendData === "function") {
-        tg.sendData(payload);
-      } else {
-        alert("Открой витрину внутри Telegram-бота, чтобы отправить заказ.");
-      }
+      const payload = JSON.stringify({ items, total_pln: sum });
+      if (tg && typeof tg.sendData === "function") tg.sendData(payload);
+      else alert("Открой витрину внутри Telegram-бота, чтобы отправить заказ.");
     };
 
-    async function loadCatalog() {
+    window.addEventListener("load", async () => {
       try {
         const res = await fetch(`./products.json?v=${Date.now()}`, { cache: "no-store" });
-        if (!res.ok) throw new Error(`HTTP ${res.status}`);
-        const data = await res.json();
-        const valid = (Array.isArray(data) ? data : []).filter(
-          x => Number(x.price_pln ?? x.price ?? 0) > 0
-        );
-        products = (valid.length ? valid : fallbackProducts).map(normalizeProduct);
+        const raw = await res.json();
+        products = (Array.isArray(raw) ? raw : []).filter(x => Number(x.price_pln ?? x.price ?? 0) > 0).map(normalize);
+        for (const item of (Array.isArray(raw) ? raw : [])) {
+          if (!item.image) continue;
+          const img = new Image();
+          img.onerror = () => console.warn("[ZEWIX] MISSING IMG:", item.id, item.image);
+          img.src = `${item.image}?v=${Date.now()}`;
+        }
       } catch (e) {
-        console.warn("Fallback to local products:", e);
-        products = fallbackProducts.map(normalizeProduct);
+        console.error("[ZEWIX] products.json error:", e);
+        products = [];
       }
-
-      initSelections();
+      products.forEach(p => { selectedVariant[p.id] = p.variants[0]; });
       renderCats();
       renderGrid();
       renderFooter();
-    }
-
-    loadCatalog();
+    });
   </script>
 </body>
 </html>
