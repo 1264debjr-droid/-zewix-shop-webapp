@@ -73,6 +73,14 @@
       flex-direction: column;
       gap: 7px;
     }
+    .thumb {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      object-fit: cover;
+      border-radius: 10px;
+      background: var(--card-2);
+      border: 1px solid var(--border);
+    }
     .badge {
       display: inline-block;
       align-self: flex-start;
@@ -85,6 +93,7 @@
     }
     .title { font-size: 13px; font-weight: 700; line-height: 1.25; }
     .sub { font-size: 11px; color: var(--muted); }
+    .note { font-size: 10px; color: var(--muted); line-height: 1.3; }
     .label { font-size: 10px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
     .sizes, .colors { display: flex; flex-wrap: wrap; gap: 5px; }
     .sz, .col {
@@ -147,6 +156,13 @@
       cursor: pointer;
     }
     .checkout:disabled { opacity: 0.45; cursor: not-allowed; }
+    .empty {
+      grid-column: 1 / -1;
+      text-align: center;
+      color: var(--muted);
+      padding: 24px 12px;
+      font-size: 13px;
+    }
   </style>
 </head>
 <body>
@@ -172,65 +188,72 @@
       tg.expand();
     }
 
-    const categories = ["Все", "Худи", "Куртки", "Штаны", "Обувь", "Аксессуары"];
+    const CAT_LABELS = {
+      sets: "Костюмы",
+      jackets: "Куртки",
+      hoodies: "Худи",
+      sweaters: "Свитеры",
+      pants: "Штаны",
+      accessories: "Аксессуары",
+      shoes: "Обувь"
+    };
 
-    const products = [
+    const fallbackProducts = [
       {
-        id: 1,
-        name: "Stone Hoodie",
-        cat: "Худи",
-        price: 220,
-        badge: "НОВИНКА",
-        colors: ["Чёрный", "Графит", "Золото"],
-        sizes: ["S", "M", "L", "XL"]
-      },
-      {
-        id: 2,
-        name: "Puffer Jacket",
-        cat: "Куртки",
-        price: 390,
-        badge: "ХИТ",
-        colors: ["Чёрный", "Тёмно-серый"],
-        sizes: ["M", "L", "XL"]
-      },
-      {
-        id: 3,
-        name: "Cargo Pants",
-        cat: "Штаны",
-        price: 180,
-        badge: "-15%",
-        colors: ["Чёрный", "Олива"],
-        sizes: ["S", "M", "L"]
-      },
-      {
-        id: 4,
-        name: "Runner Sneakers",
-        cat: "Обувь",
-        price: 310,
-        badge: "ЭКСКЛЮЗИВ",
-        colors: ["Чёрный", "Белый", "Золото"],
-        sizes: ["41", "42", "43", "44"]
-      },
-      {
-        id: 5,
-        name: "Beanie Gold",
-        cat: "Аксессуары",
-        price: 75,
-        badge: "В НАЛИЧИИ",
-        colors: ["Чёрный", "Золото"],
-        sizes: ["ONE SIZE"]
+        id: "stone-hoodie",
+        title: "Stone Hoodie",
+        category: "hoodies",
+        price_pln: 220,
+        color: "Чёрный / Графит / Золото",
+        sizes: ["S", "M", "L", "XL"],
+        image: ""
       }
     ];
 
+    let products = [];
+    let categories = ["Все"];
     let activeCat = "Все";
     const selectedSize = {};
     const selectedColor = {};
     const cart = {};
 
-    products.forEach(p => {
-      selectedSize[p.id] = p.sizes[0];
-      selectedColor[p.id] = p.colors[0];
-    });
+    function normalizeProduct(raw, idx) {
+      const catKey = raw.category || raw.cat || "other";
+      const catLabel = CAT_LABELS[catKey] || catKey;
+      const colorList = Array.isArray(raw.colors) && raw.colors.length
+        ? raw.colors
+        : (raw.color ? [String(raw.color)] : ["Стандарт"]);
+      const sizeList = Array.isArray(raw.sizes) && raw.sizes.length
+        ? raw.sizes
+        : ["ONE SIZE"];
+
+      return {
+        id: raw.id ?? idx + 1,
+        title: raw.title || raw.name || "Товар",
+        cat: catLabel,
+        price: Number(raw.price_pln ?? raw.price ?? 0),
+        badge: raw.badge || "В НАЛИЧИИ",
+        colors: colorList,
+        sizes: sizeList,
+        image: raw.image || "",
+        note: raw.note || ""
+      };
+    }
+
+    function initSelections() {
+      const uniqueCats = Array.from(new Set(products.map(p => p.cat)));
+      categories = ["Все", ...uniqueCats];
+      if (!categories.includes(activeCat)) activeCat = "Все";
+
+      products.forEach(p => {
+        if (!selectedSize[p.id] || !p.sizes.includes(selectedSize[p.id])) {
+          selectedSize[p.id] = p.sizes[0];
+        }
+        if (!selectedColor[p.id] || !p.colors.includes(selectedColor[p.id])) {
+          selectedColor[p.id] = p.colors[0];
+        }
+      });
+    }
 
     function renderCats() {
       const el = document.getElementById("cats");
@@ -253,13 +276,25 @@
       el.innerHTML = "";
       const list = products.filter(p => activeCat === "Все" || p.cat === activeCat);
 
+      if (!list.length) {
+        el.innerHTML = `<div class="empty">Товаров в этой категории пока нет</div>`;
+        return;
+      }
+
       list.forEach(p => {
         const card = document.createElement("div");
         card.className = "item";
+        const imgHtml = p.image
+          ? `<img class="thumb" src="${p.image}" alt="${p.title}" loading="lazy" onerror="this.style.display='none'" />`
+          : "";
+        const noteHtml = p.note ? `<div class="note">${p.note}</div>` : "";
+
         card.innerHTML = `
+          ${imgHtml}
           <div class="badge">${p.badge}</div>
-          <div class="title">${p.name}</div>
+          <div class="title">${p.title}</div>
           <div class="sub">${p.cat} · InPost PL</div>
+          ${noteHtml}
           <div class="label">Цвет</div>
           <div class="colors"></div>
           <div class="label">Размер</div>
@@ -301,7 +336,7 @@
           if (!cart[key]) {
             cart[key] = {
               id: p.id,
-              name: p.name,
+              name: p.title,
               size,
               color,
               price: p.price,
@@ -350,9 +385,27 @@
       }
     };
 
-    renderCats();
-    renderGrid();
-    renderFooter();
+    async function loadCatalog() {
+      try {
+        const res = await fetch(`./products.json?v=${Date.now()}`, { cache: "no-store" });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const data = await res.json();
+        const valid = (Array.isArray(data) ? data : []).filter(
+          x => Number(x.price_pln ?? x.price ?? 0) > 0
+        );
+        products = (valid.length ? valid : fallbackProducts).map(normalizeProduct);
+      } catch (e) {
+        console.warn("Fallback to local products:", e);
+        products = fallbackProducts.map(normalizeProduct);
+      }
+
+      initSelections();
+      renderCats();
+      renderGrid();
+      renderFooter();
+    }
+
+    loadCatalog();
   </script>
 </body>
 </html>
