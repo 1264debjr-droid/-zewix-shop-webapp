@@ -1,12 +1,48 @@
 [
   {
+    "id": "burberry-belt-black",
+    "title": "Ремень Burberry",
+    "price_pln": 180,
+    "sizes": ["ONE SIZE"],
+    "category": "accessories",
+    "color": "чёрный",
+    "image": "./4927.jpg"
+  },
+  {
+    "id": "burberry-bag-black",
+    "title": "Сумка Burberry",
+    "price_pln": 240,
+    "sizes": ["ONE SIZE"],
+    "category": "accessories",
+    "color": "чёрный",
+    "image": "./4928.jpg"
+  },
+  {
+    "id": "nike-tech-fleece-pants",
+    "title": "Штаны Nike Tech Fleece PARIS",
+    "price_pln": 190,
+    "sizes": ["S", "M", "L", "XL", "XXL"],
+    "category": "pants",
+    "color": "чёрный",
+    "image": "./4929.jpg"
+  },
+  {
+    "id": "nike-tech-fleece-hoodie",
+    "title": "Кофта Nike Tech Fleece PARIS",
+    "price_pln": 210,
+    "sizes": ["S", "M", "L", "XL", "XXL"],
+    "category": "hoodies",
+    "color": "чёрный",
+    "image": "./4930.jpg"
+  },
+  {
     "id": "fred-perry-tracksuit-black",
     "title": "Костюм Fred Perry",
     "price_pln": 320,
     "sizes": ["S", "M", "L", "XL"],
     "category": "sets",
     "color": "чёрный",
-    "image": "./4927.jpg",
+    "image": "./4931.jpg",
     "note": "Кофта / штаны отдельно: 180 zł"
   },
   {
@@ -16,26 +52,8 @@
     "sizes": ["M", "L", "XL", "XXL"],
     "category": "jackets",
     "color": "чёрный",
-    "image": "./4928.jpg",
+    "image": "./4932.jpg",
     "note": "Подкладка: розовая или серая, фурнитура YKK"
-  },
-  {
-    "id": "nike-tech-fleece-paris",
-    "title": "Костюм Nike Tech Fleece PARIS",
-    "price_pln": 385,
-    "sizes": ["S", "M", "L", "XL", "XXL"],
-    "category": "sets",
-    "color": "чёрный",
-    "image": "./4929.jpg"
-  },
-  {
-    "id": "burberry-bag-black",
-    "title": "Сумка Burberry",
-    "price_pln": 240,
-    "sizes": ["ONE SIZE"],
-    "category": "accessories",
-    "color": "чёрный",
-    "image": "./4930.jpg"
   },
   {
     "id": "moncler-maya-black",
@@ -44,7 +62,7 @@
     "sizes": ["S", "M", "L", "XL", "XXL"],
     "category": "jackets",
     "color": "чёрный",
-    "image": "./4931.jpg",
+    "image": "./4933.jpg",
     "note": "Отстёгиваемый капюшон"
   },
   {
@@ -54,7 +72,7 @@
     "sizes": ["S", "M", "L", "XL"],
     "category": "hoodies",
     "color": "оливковый",
-    "image": "./4932.jpg",
+    "image": "./4934.jpg",
     "note": "Доставка 4-10 дней"
   },
   {
@@ -64,7 +82,7 @@
     "sizes": ["S", "M", "L", "XL"],
     "category": "sweaters",
     "color": "чёрный",
-    "image": "./4933.jpg",
+    "image": "./4935.jpg",
     "note": "Трикотаж, Certilogo"
   },
   {
@@ -74,7 +92,7 @@
     "sizes": ["S", "M", "L", "XL"],
     "category": "sweaters",
     "color": "чёрный",
-    "image": "./4934.jpg",
+    "image": "./4936.jpg",
     "note": "Доставка 4-10 дней"
   },
   {
@@ -84,7 +102,7 @@
     "sizes": ["S", "M", "L", "XL", "XXL"],
     "category": "hoodies",
     "color": "чёрный",
-    "image": "./4935.jpg",
+    "image": "./4937.jpg",
     "note": "DPD, InPost, Poczta Polska, DHL, Orlen Paczka"
   },
   {
@@ -94,7 +112,7 @@
     "sizes": ["S", "M", "L", "XL", "XXL"],
     "category": "pants",
     "color": "Black and Blue",
-    "image": "./4936.jpg",
+    "image": "./4938.jpg",
     "note": "Доставка 4-10 дней"
   }
 ]
