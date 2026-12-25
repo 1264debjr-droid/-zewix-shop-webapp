@@ -21,7 +21,7 @@
     "id": "nike-tech-fleece-pants",
     "title": "Штаны Nike Tech Fleece PARIS",
     "price_pln": 190,
-    "sizes": ["S", "M", "L", "XL", "XXL"],
+    "sizes": ["S"1, "M"0, "L", "XL", "XXL"],
     "category": "pants",
     "color": "чёрный",
     "image": "./4929.jpg"
