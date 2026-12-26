@@ -28,21 +28,41 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 10px;
+      gap: 8px;
       margin-bottom: 10px;
       padding: 11px 13px;
       border-radius: 14px;
       background: linear-gradient(135deg, #1b170e, #121216);
       border: 1px solid rgba(212, 175, 55, 0.35);
     }
-    .brand { font-weight: 800; letter-spacing: 0.05em; font-size: 14px; color: var(--gold); }
+    .brand { font-weight: 800; letter-spacing: 0.04em; font-size: 13px; color: var(--gold); white-space: nowrap; }
+    .top-actions { display: flex; align-items: center; gap: 6px; }
+    .lang-switch {
+      display: flex;
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 2px;
+      gap: 2px;
+    }
+    .lang-btn {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-size: 10px;
+      font-weight: 800;
+      padding: 4px 6px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+    .lang-btn.active { background: var(--gold); color: #111; }
     .cart-pill {
       border: 1px solid rgba(212, 175, 55, 0.45);
       background: var(--gold-soft);
       color: var(--gold);
       border-radius: 999px;
-      padding: 6px 11px;
-      font-size: 12px;
+      padding: 6px 10px;
+      font-size: 11px;
       font-weight: 700;
       cursor: pointer;
       white-space: nowrap;
@@ -121,11 +141,7 @@
       cursor: pointer;
       line-height: 1.1;
     }
-    .sz-btn.active {
-      background: var(--gold-soft);
-      border-color: var(--gold);
-      color: var(--gold);
-    }
+    .sz-btn.active { background: var(--gold-soft); border-color: var(--gold); color: var(--gold); }
     .sz-btn.out {
       background: #23232b;
       color: #777784;
@@ -218,15 +234,23 @@
 </head>
 <body>
   <div class="topbar">
-    <div class="brand">ZEWIX | SHOP | MODE.PL</div>
-    <button class="cart-pill" id="topCartBtn" type="button">Корзина · 0</button>
+    <div class="brand">ZEWIX | MODE.PL</div>
+    <div class="top-actions">
+      <div class="lang-switch" id="langSwitch">
+        <button class="lang-btn" data-lang="ru" type="button">RU</button>
+        <button class="lang-btn" data-lang="en" type="button">EN</button>
+        <button class="lang-btn" data-lang="pl" type="button">PL</button>
+        <button class="lang-btn" data-lang="uk" type="button">UA</button>
+      </div>
+      <button class="cart-pill" id="topCartBtn" type="button">Корзина · 0</button>
+    </div>
   </div>
 
   <div class="toolbar">
     <select class="select" id="sortSelect">
-      <option value="default">Популярные</option>
-      <option value="price_asc">Сначала дешевле</option>
-      <option value="price_desc">Сначала дороже</option>
+      <option value="default" id="optDefault">Популярные</option>
+      <option value="price_asc" id="optAsc">Сначала дешевле</option>
+      <option value="price_desc" id="optDesc">Сначала дороже</option>
     </select>
   </div>
 
@@ -236,7 +260,7 @@
 
   <div class="drawer" id="drawer">
     <div class="drawer-head">
-      <span>Корзина</span>
+      <span id="drawerTitle">Корзина</span>
       <button class="btn-del" id="clearCartBtn" style="padding:0 10px;font-size:11px;" type="button">Очистить</button>
     </div>
     <div id="cartList"></div>
@@ -251,20 +275,110 @@
     const tg = window.Telegram?.WebApp;
     if (tg) { tg.ready(); tg.expand(); }
 
-    const CAT_LABELS = {
-      sets: "Костюмы", jackets: "Куртки", hoodies: "Худи",
-      sweaters: "Свитеры", pants: "Штаны", accessories: "Аксессуары", shoes: "Обувь"
+    const I18N = {
+      ru: {
+        cart: "Корзина",
+        cartEmpty: "Корзина пуста",
+        clear: "Очистить",
+        checkout: "Оформить",
+        sortDefault: "Популярные",
+        sortAsc: "Сначала дешевле",
+        sortDesc: "Сначала дороже",
+        all: "Все",
+        itemsCount: n => `${n} товаров`,
+        inStock: "В НАЛИЧИИ",
+        outOfStock: "НЕТ В НАЛИЧИИ",
+        addToCart: "В корзину",
+        noPhoto: "Нет фото",
+        pcs: "шт.",
+        none: "нет",
+        openInTg: "Открой витрину внутри Telegram-бота, чтобы отправить заказ.",
+        cats: {
+          sets: "Костюмы", jackets: "Куртки", hoodies: "Худи",
+          sweaters: "Свитеры", pants: "Штаны", accessories: "Аксессуары", shoes: "Обувь", other: "Другое"
+        }
+      },
+      en: {
+        cart: "Cart",
+        cartEmpty: "Cart is empty",
+        clear: "Clear",
+        checkout: "Checkout",
+        sortDefault: "Popular",
+        sortAsc: "Price: low to high",
+        sortDesc: "Price: high to low",
+        all: "All",
+        itemsCount: n => `${n} items`,
+        inStock: "IN STOCK",
+        outOfStock: "OUT OF STOCK",
+        addToCart: "Add to cart",
+        noPhoto: "No photo",
+        pcs: "pcs",
+        none: "out",
+        openInTg: "Open the store inside the Telegram bot to place an order.",
+        cats: {
+          sets: "Tracksuits", jackets: "Jackets", hoodies: "Hoodies",
+          sweaters: "Sweaters", pants: "Pants", accessories: "Accessories", shoes: "Shoes", other: "Other"
+        }
+      },
+      pl: {
+        cart: "Koszyk",
+        cartEmpty: "Koszyk jest pusty",
+        clear: "Wyczyść",
+        checkout: "Zamów",
+        sortDefault: "Popularne",
+        sortAsc: "Od najtańszych",
+        sortDesc: "Od najdroższych",
+        all: "Wszystkie",
+        itemsCount: n => `${n} produktów`,
+        inStock: "DOSTĘPNE",
+        outOfStock: "BRAK",
+        addToCart: "Do koszyka",
+        noPhoto: "Brak zdjęcia",
+        pcs: "szt.",
+        none: "brak",
+        openInTg: "Otwórz sklep w bocie Telegram, aby złożyć zamówienie.",
+        cats: {
+          sets: "Komplety", jackets: "Kurtki", hoodies: "Bluzy",
+          sweaters: "Swetry", pants: "Spodnie", accessories: "Akcesoria", shoes: "Buty", other: "Inne"
+        }
+      },
+      uk: {
+        cart: "Кошик",
+        cartEmpty: "Кошик порожній",
+        clear: "Очистити",
+        checkout: "Оформити",
+        sortDefault: "Популярні",
+        sortAsc: "Спочатку дешевші",
+        sortDesc: "Спочатку дорожчі",
+        all: "Всі",
+        itemsCount: n => `${n} товарів`,
+        inStock: "В НАЯВНОСТІ",
+        outOfStock: "НЕМАЄ В НАЯВНОСТІ",
+        addToCart: "У кошик",
+        noPhoto: "Немає фото",
+        pcs: "шт.",
+        none: "немає",
+        openInTg: "Відкрий вітрину всередині Telegram-бота, щоб оформити замовлення.",
+        cats: {
+          sets: "Костюми", jackets: "Куртки", hoodies: "Худі",
+          sweaters: "Светри", pants: "Штани", accessories: "Аксесуари", shoes: "Взуття", other: "Інше"
+        }
+      }
     };
 
+    let lang = localStorage.getItem("zewix_lang") || "ru";
+    if (!I18N[lang]) lang = "ru";
+    const t = () => I18N[lang];
+
     let products = [];
-    let activeCat = "Все";
+    let activeCatKey = "all";
     let sortMode = "default";
     let drawerOpen = false;
     const selectedSize = {};
     const cart = {};
 
     function normalize(raw, i) {
-      const cat = CAT_LABELS[raw.category || raw.cat] || raw.category || raw.cat || "Другое";
+      const catKey = raw.category || raw.cat || "other";
       const basePrice = Number(raw.price_pln ?? raw.price ?? 0);
       const stockMap = (raw.stock && typeof raw.stock === "object") ? raw.stock : null;
       const sizes = stockMap
@@ -282,10 +396,9 @@
 
       return {
         id: String(raw.id ?? i + 1),
-        title: raw.title || raw.name || "Товар",
-        cat,
+        title: raw.title || raw.name || "Item",
+        catKey,
         color: raw.color || "чёрный",
-        badge: totalStock > 0 ? (raw.badge || "В НАЛИЧИИ") : "НЕТ В НАЛИЧИИ",
         basePrice,
         sizes,
         stock,
@@ -297,8 +410,8 @@
 
     function unitPriceForQty(product, qty) {
       let price = product.basePrice;
-      for (const t of product.tiers) {
-        if (qty >= t.qty) price = Number(t.price);
+      for (const tier of product.tiers) {
+        if (qty >= tier.qty) price = Number(tier.price);
       }
       return price;
     }
@@ -315,26 +428,42 @@
       renderFooter();
     }
 
+    function applyStaticText() {
+      const tr = t();
+      document.documentElement.lang = lang;
+      document.getElementById("optDefault").textContent = tr.sortDefault;
+      document.getElementById("optAsc").textContent = tr.sortAsc;
+      document.getElementById("optDesc").textContent = tr.sortDesc;
+      document.getElementById("drawerTitle").textContent = tr.cart;
+      document.getElementById("clearCartBtn").textContent = tr.clear;
+      document.getElementById("checkoutBtn").textContent = tr.checkout;
+      document.querySelectorAll(".lang-btn").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.lang === lang);
+      });
+    }
+
     function renderCats() {
-      const cats = ["Все", ...Array.from(new Set(products.map(p => p.cat)))];
+      const tr = t();
+      const keys = ["all", ...Array.from(new Set(products.map(p => p.catKey)))];
       const el = document.getElementById("cats");
       el.innerHTML = "";
-      cats.forEach(c => {
+      keys.forEach(k => {
         const b = document.createElement("button");
-        b.className = "cat" + (c === activeCat ? " active" : "");
-        b.textContent = c;
-        b.onclick = () => { activeCat = c; renderCats(); renderGrid(); };
+        b.className = "cat" + (k === activeCatKey ? " active" : "");
+        b.textContent = k === "all" ? tr.all : (tr.cats[k] || k);
+        b.onclick = () => { activeCatKey = k; renderCats(); renderGrid(); };
         el.appendChild(b);
       });
     }
 
     function renderGrid() {
+      const tr = t();
       const el = document.getElementById("grid");
-      let list = products.filter(p => activeCat === "Все" || p.cat === activeCat);
+      let list = products.filter(p => activeCatKey === "all" || p.catKey === activeCatKey);
       if (sortMode === "price_asc") list = list.slice().sort((a, b) => a.basePrice - b.basePrice);
       if (sortMode === "price_desc") list = list.slice().sort((a, b) => b.basePrice - a.basePrice);
 
-      document.getElementById("countLine").textContent = `${list.length} товаров`;
+      document.getElementById("countLine").textContent = tr.itemsCount(list.length);
       el.innerHTML = "";
 
       list.forEach(p => {
@@ -344,24 +473,25 @@
         const key = `${p.id}__${size}`;
         const curQty = cart[key]?.qty || 0;
         const unitPrice = unitPriceForQty(p, Math.max(1, curQty));
+        const badgeText = p.totalStock > 0 ? tr.inStock : tr.outOfStock;
 
         const card = document.createElement("div");
         card.className = "item";
         card.innerHTML = `
           <div class="thumb">
-            <span class="badge">${p.badge}</span>
-            ${p.image ? `<img src="${p.image}" alt="${p.title}" loading="lazy" />` : "Нет фото"}
+            <span class="badge">${badgeText}</span>
+            ${p.image ? `<img src="${p.image}" alt="${p.title}" loading="lazy" />` : tr.noPhoto}
           </div>
           <div class="title">${p.title}</div>
           <div class="sizes"></div>
-          <div class="stock-line">${sizeStock > 0 ? `${p.color} · ${size} (${sizeStock} шт.)` : `${p.color} · ${size} (нет)`}</div>
+          <div class="stock-line">${sizeStock > 0 ? `${p.color} · ${size} (${sizeStock} ${tr.pcs})` : `${p.color} · ${size} (${tr.none})`}</div>
           <div class="price">${unitPrice} zł</div>
-          ${p.tiers.length > 1 ? `<div class="tiers">${p.tiers.map(t => `<div class="tier"><b>${t.qty} шт.</b><span>${t.price} zł</span></div>`).join("")}</div>` : ""}
+          ${p.tiers.length > 1 ? `<div class="tiers">${p.tiers.map(tier => `<div class="tier"><b>${tier.qty} ${tr.pcs}</b><span>${tier.price} zł</span></div>`).join("")}</div>` : ""}
           <div class="action-slot"></div>
         `;
 
         const img = card.querySelector(".thumb img");
-        if (img) img.onerror = () => { img.replaceWith("Нет фото"); };
+        if (img) img.onerror = () => { img.replaceWith(tr.noPhoto); };
 
         const sizesEl = card.querySelector(".sizes");
         p.sizes.forEach(s => {
@@ -381,7 +511,7 @@
 
         const slot = card.querySelector(".action-slot");
         if (sizeStock <= 0) {
-          slot.innerHTML = `<button class="add-btn" type="button" disabled>Нет в наличии</button>`;
+          slot.innerHTML = `<button class="add-btn" type="button" disabled>${tr.outOfStock}</button>`;
         } else if (curQty > 0) {
           slot.innerHTML = `
             <div class="qty-row">
@@ -395,7 +525,7 @@
           slot.querySelector(".inc").onclick = () => setQty(key, p, size, curQty + 1);
           slot.querySelector(".del").onclick = () => setQty(key, p, size, 0);
         } else {
-          slot.innerHTML = `<button class="add-btn" type="button">В корзину</button>`;
+          slot.innerHTML = `<button class="add-btn" type="button">${tr.addToCart}</button>`;
           slot.querySelector(".add-btn").onclick = () => setQty(key, p, size, 1);
         }
 
@@ -414,8 +544,9 @@
     }
 
     function renderFooter() {
+      const tr = t();
       const { items, qtySum, sum } = cartSummary();
-      document.getElementById("topCartBtn").textContent = `Корзина · ${qtySum}`;
+      document.getElementById("topCartBtn").textContent = `${tr.cart} · ${qtySum}`;
       const summary = document.getElementById("summary");
       const btn = document.getElementById("checkoutBtn");
       const drawer = document.getElementById("drawer");
@@ -424,19 +555,19 @@
       if (!items.length) {
         drawerOpen = false;
         drawer.classList.remove("open");
-        summary.innerHTML = "Корзина пуста";
+        summary.innerHTML = tr.cartEmpty;
         btn.disabled = true;
         return;
       }
 
-      summary.innerHTML = `${qtySum} шт. · <strong>${sum} zł</strong> ${drawerOpen ? "▾" : "▴"}`;
+      summary.innerHTML = `${qtySum} ${tr.pcs} · <strong>${sum} zł</strong> ${drawerOpen ? "▾" : "▴"}`;
       btn.disabled = false;
       drawer.classList.toggle("open", drawerOpen);
       listEl.innerHTML = items.map(x => `
         <div class="cart-row">
           <div>
             <div>${x.name}</div>
-            <div class="cart-sub">${x.variant} · ${x.price} zł/шт</div>
+            <div class="cart-sub">${x.variant} · ${x.price} zł/${tr.pcs}</div>
           </div>
           <div class="qty-row" style="margin:0;">
             <button class="btn-q" data-k="${x.key}" data-a="dec" type="button">−</button>
@@ -459,6 +590,17 @@
       });
     }
 
+    document.querySelectorAll(".lang-btn").forEach(btn => {
+      btn.onclick = () => {
+        lang = btn.dataset.lang;
+        localStorage.setItem("zewix_lang", lang);
+        applyStaticText();
+        renderCats();
+        renderGrid();
+        renderFooter();
+      };
+    });
+
     document.getElementById("sortSelect").onchange = e => { sortMode = e.target.value; renderGrid(); };
     document.getElementById("topCartBtn").onclick = () => { if (cartSummary().items.length) { drawerOpen = !drawerOpen; renderFooter(); } };
     document.getElementById("summary").onclick = () => { if (cartSummary().items.length) { drawerOpen = !drawerOpen; renderFooter(); } };
@@ -466,12 +608,13 @@
     document.getElementById("checkoutBtn").onclick = () => {
       const { items, sum } = cartSummary();
       if (!items.length) return;
-      const payload = JSON.stringify({ items, total_pln: sum });
+      const payload = JSON.stringify({ items, total_pln: sum, lang });
       if (tg && typeof tg.sendData === "function") tg.sendData(payload);
-      else alert("Открой витрину внутри Telegram-бота, чтобы отправить заказ.");
+      else alert(t().openInTg);
     };
 
     window.addEventListener("load", async () => {
+      applyStaticText();
       try {
         const res = await fetch(`./products.json?v=${Date.now()}`, { cache: "no-store" });
         const raw = await res.json();
