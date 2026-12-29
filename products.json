@@ -1,165 +1,164 @@
 [
   {
-    "id": "si-zip-brown",
-    "title": "SI Зип худи brown · 220 zł (1760 грн) · S,M,L,XL",
-    "category": "hoodies",
-    "color": "коричневый",
-    "price_pln": 220,
-    "price_uah": 1760,
-    "image": "./5113.webp",
-    "stock": { "S": 5, "M": 5, "L": 0, "XL": 5 }
+    "id": "stone-island-zip-brown-5113",
+    "title": "Stone Island Zip Hoodie — Brown",
+    "price_pln": 250,
+    "price_uah": 2760,
+    "price_label": "250 PLN / 2760 UAH",
+    "image": "5113.webp",
+    "stock": { "S": 5, "M": 5, "L": 0, "XL": 5, "XXL": 0 }
   },
   {
-    "id": "si-zip-violet",
-    "title": "SI Зип худи фиолетовый · 220 zł (1760 грн) · S,M,L,XL",
-    "category": "hoodies",
-    "color": "фиолетовый",
-    "price_pln": 220,
-    "image": "./5114.webp",
-    "stock": { "S": 5, "M": 5, "L": 5, "XL": 5 }
-  },
-  {
-    "id": "si-zip-black-art101",
-    "title": "SI Зип худи чёрный art1.01 · 220 zł (1760 грн) · S,M,L,XL,XXL",
-    "category": "hoodies",
-    "color": "чёрный",
-    "price_pln": 220,
-    "image": "./5116.webp",
-    "stock": { "S": 5, "M": 5, "L": 5, "XL": 5, "XXL": 0 }
-  },
-  {
-    "id": "si-zip-gray-art1001",
-    "title": "SI Зип худи Gray art1.001 · 220 zł (1760 грн) · S,M,L,XL,XXL",
-    "category": "hoodies",
-    "color": "серый",
-    "price_pln": 220,
-    "image": "./5120.webp",
-    "stock": { "S": 5, "M": 5, "L": 5, "XL": 5, "XXL": 0 }
-  },
-  {
-    "id": "si-zip-pink-art105",
-    "title": "SI Зип худи розовый art1.05 · 220 zł (1760 грн) · S,M,L,XL,XXL",
-    "category": "hoodies",
-    "color": "розовый",
-    "price_pln": 220,
-    "image": "./5122.webp",
+    "id": "stone-island-zip-violet-5114",
+    "title": "Stone Island Zip Hoodie — Violet",
+    "price_pln": 250,
+    "price_uah": 2760,
+    "price_label": "250 PLN / 2760 UAH",
+    "image": "5114.webp",
     "stock": { "S": 5, "M": 5, "L": 5, "XL": 0, "XXL": 0 }
   },
   {
-    "id": "si-zip-anthracite-art107",
-    "title": "SI Зип худи антрацит art1.07 · 220 zł (1760 грн) · S,M,L,XL,XXL",
-    "category": "hoodies",
-    "color": "антрацит",
-    "price_pln": 220,
-    "image": "./5124.webp",
-    "stock": { "S": 5, "M": 0, "L": 0, "XL": 5, "XXL": 5 }
+    "id": "stone-island-zip-black-5116",
+    "title": "Stone Island Zip Hoodie — Black",
+    "price_pln": 250,
+    "price_uah": 2760,
+    "price_label": "250 PLN / 2760 UAH",
+    "image": "5116.webp",
+    "stock": { "S": 5, "M": 5, "L": 5, "XL": 5, "XXL": 5 }
   },
   {
-    "id": "si-zip-beige-art110",
-    "title": "SI Зип худи бежевый art1.10 · 220 zł (1760 грн) · S,M,L,XL,XXL",
-    "category": "hoodies",
-    "color": "бежевый",
-    "price_pln": 220,
-    "image": "./5126.webp",
+    "id": "stone-island-zip-gray-5120",
+    "title": "Stone Island Zip Hoodie — Gray",
+    "price_pln": 250,
+    "price_uah": 2760,
+    "price_label": "250 PLN / 2760 UAH",
+    "image": "5120.webp",
     "stock": { "S": 5, "M": 5, "L": 5, "XL": 5, "XXL": 0 }
   },
   {
-    "id": "si-zip-beige-ghost-art102",
-    "title": "SI Зип худи Beige Ghost art1.02 · 220 zł (1760 грн) · S,M,L,XL,XXL",
-    "category": "hoodies",
-    "color": "бежевый ghost",
-    "price_pln": 220,
-    "image": "./5128.webp",
-    "stock": { "S": 5, "M": 0, "L": 0, "XL": 0, "XXL": 0 }
-  },
-  {
-    "id": "si-zip-dark-gray-art108",
-    "title": "SI Зип худи тёмно-серый art1.08 · 220 zł (1760 грн) · S,M,L,XL,XXL",
-    "category": "hoodies",
-    "color": "тёмно-серый",
-    "price_pln": 220,
-    "image": "./5130.webp",
-    "stock": { "S": 5, "M": 0, "L": 0, "XL": 5, "XXL": 0 }
-  },
-  {
-    "id": "si-zip-light-gray-art1011",
-    "title": "SI Зип худи светло-серый art1.011 · 220 zł (1760 грн) · S,M,L,XL,XXL",
-    "category": "hoodies",
-    "color": "светло-серый",
-    "price_pln": 220,
-    "image": "./5133.webp",
-    "stock": { "S": 5, "M": 5, "L": 5, "XL": 5, "XXL": 0 }
-  },
-  {
-    "id": "si-zip-light-green-art114",
-    "title": "SI Зип худи светло-зелёный art1.14 · 220 zł (1760 грн) · S,M,L,XL,XXL",
-    "category": "hoodies",
-    "color": "светло-зелёный",
-    "price_pln": 220,
-    "image": "./5135.webp",
+    "id": "stone-island-zip-pink-5122",
+    "title": "Stone Island Zip Hoodie — Pink",
+    "price_pln": 250,
+    "price_uah": 2760,
+    "price_label": "250 PLN / 2760 UAH",
+    "image": "5122.webp",
     "stock": { "S": 5, "M": 5, "L": 0, "XL": 0, "XXL": 0 }
   },
   {
-    "id": "si-zip-khaki-art109",
-    "title": "SI Зип худи хаки art1.09 · 220 zł (1760 грн) · S,M,L,XL,XXL",
-    "category": "hoodies",
-    "color": "хаки",
-    "price_pln": 220,
-    "image": "./5137.webp",
-    "stock": { "S": 5, "M": 5, "L": 5, "XL": 5, "XXL": 5 }
-  },
-  {
-    "id": "si-zip-denim-art112",
-    "title": "SI Зип худи джинсовый art1.12 · 220 zł (1760 грн) · S,M,L,XL,XXL",
-    "category": "hoodies",
-    "color": "джинсовый",
-    "price_pln": 220,
-    "image": "./5139.webp",
+    "id": "stone-island-zip-anthracite-5124",
+    "title": "Stone Island Zip Hoodie — Anthracite",
+    "price_pln": 250,
+    "price_uah": 2760,
+    "price_label": "250 PLN / 2760 UAH",
+    "image": "5124.webp",
     "stock": { "S": 5, "M": 5, "L": 5, "XL": 5, "XXL": 0 }
   },
   {
-    "id": "si-zip-menthol-art119",
-    "title": "SI Зип худи ментол art1.19 · 220 zł (1760 грн) · S,M,L,XL,XXL",
-    "category": "hoodies",
-    "color": "ментол",
-    "price_pln": 220,
-    "image": "./5141.webp",
-    "stock": { "S": 5, "M": 0, "L": 5, "XL": 5, "XXL": 0 }
+    "id": "stone-island-zip-beige-5126",
+    "title": "Stone Island Zip Hoodie — Beige",
+    "price_pln": 250,
+    "price_uah": 2760,
+    "price_label": "250 PLN / 2760 UAH",
+    "image": "5126.webp",
+    "stock": { "S": 5, "M": 5, "L": 5, "XL": 0, "XXL": 0 }
   },
   {
-    "id": "si-zip-sky-blue-art113",
-    "title": "SI Зип худи голубой art1.13 · 220 zł (1760 грн) · S,M,L,XL,XXL",
-    "category": "hoodies",
-    "color": "голубой",
-    "price_pln": 220,
-    "image": "./5143.webp",
+    "id": "stone-island-zip-beige-ghost-5128",
+    "title": "Stone Island Zip Hoodie — Beige Ghost",
+    "price_pln": 250,
+    "price_uah": 2760,
+    "price_label": "250 PLN / 2760 UAH",
+    "image": "5128.webp",
     "stock": { "S": 5, "M": 5, "L": 5, "XL": 5, "XXL": 0 }
   },
   {
-    "id": "si-zip-white-art104",
-    "title": "SI Зип худи белый art1.04 · 220 zł (1760 грн) · S,M,L,XL,XXL",
-    "category": "hoodies",
-    "color": "белый",
-    "price_pln": 220,
-    "image": "./5145.webp",
-    "stock": { "S": 5, "M": 5, "L": 5, "XL": 5, "XXL": 5 }
-  },
-  {
-    "id": "si-zip-lilac-art116",
-    "title": "SI Зип худи лиловый art1.16 · 220 zł (1760 грн) · S,M,L,XL,XXL",
-    "category": "hoodies",
-    "color": "лиловый",
-    "price_pln": 220,
-    "image": "./5147.webp",
+    "id": "stone-island-zip-dark-gray-5130",
+    "title": "Stone Island Zip Hoodie — Dark Gray",
+    "price_pln": 250,
+    "price_uah": 2760,
+    "price_label": "250 PLN / 2760 UAH",
+    "image": "5130.webp",
     "stock": { "S": 5, "M": 5, "L": 5, "XL": 5, "XXL": 0 }
   },
   {
-    "id": "si-zip-dark-green-art103",
-    "title": "SI Зип худи тёмно-зелёный art1.03 · 220 zł (1760 грн) · S,M,L,XL,XXL",
-    "category": "hoodies",
-    "color": "тёмно-зелёный",
-    "price_pln": 220,
-    "image": "./5149.webp",
-    "stock": { "S": 0, "M": 0, "L": 0, "XL": 0, "XXL": 0 }
+    "id": "stone-island-zip-light-gray-5133",
+    "title": "Stone Island Zip Hoodie — Light Gray",
+    "price_pln": 250,
+    "price_uah": 2760,
+    "price_label": "250 PLN / 2760 UAH",
+    "image": "5133.webp",
+    "stock": { "S": 5, "M": 5, "L": 5, "XL": 0, "XXL": 0 }
+  },
+  {
+    "id": "stone-island-zip-light-green-5135",
+    "title": "Stone Island Zip Hoodie — Light Green",
+    "price_pln": 250,
+    "price_uah": 2760,
+    "price_label": "250 PLN / 2760 UAH",
+    "image": "5135.webp",
+    "stock": { "S": 5, "M": 5, "L": 5, "XL": 5, "XXL": 0 }
+  },
+  {
+    "id": "stone-island-zip-khaki-5137",
+    "title": "Stone Island Zip Hoodie — Khaki",
+    "price_pln": 250,
+    "price_uah": 2760,
+    "price_label": "250 PLN / 2760 UAH",
+    "image": "5137.webp",
+    "stock": { "S": 5, "M": 5, "L": 5, "XL": 5, "XXL": 0 }
+  },
+  {
+    "id": "stone-island-zip-denim-5139",
+    "title": "Stone Island Zip Hoodie — Denim",
+    "price_pln": 250,
+    "price_uah": 2760,
+    "price_label": "250 PLN / 2760 UAH",
+    "image": "5139.webp",
+    "stock": { "S": 5, "M": 5, "L": 5, "XL": 0, "XXL": 0 }
+  },
+  {
+    "id": "stone-island-zip-menthol-5141",
+    "title": "Stone Island Zip Hoodie — Menthol",
+    "price_pln": 250,
+    "price_uah": 2760,
+    "price_label": "250 PLN / 2760 UAH",
+    "image": "5141.webp",
+    "stock": { "S": 5, "M": 5, "L": 5, "XL": 5, "XXL": 0 }
+  },
+  {
+    "id": "stone-island-zip-sky-blue-5143",
+    "title": "Stone Island Zip Hoodie — Sky Blue",
+    "price_pln": 250,
+    "price_uah": 2760,
+    "price_label": "250 PLN / 2760 UAH",
+    "image": "5143.webp",
+    "stock": { "S": 5, "M": 5, "L": 5, "XL": 0, "XXL": 0 }
+  },
+  {
+    "id": "stone-island-zip-white-5145",
+    "title": "Stone Island Zip Hoodie — White",
+    "price_pln": 250,
+    "price_uah": 2760,
+    "price_label": "250 PLN / 2760 UAH",
+    "image": "5145.webp",
+    "stock": { "S": 5, "M": 5, "L": 5, "XL": 5, "XXL": 0 }
+  },
+  {
+    "id": "stone-island-zip-lilac-5147",
+    "title": "Stone Island Zip Hoodie — Lilac",
+    "price_pln": 250,
+    "price_uah": 2760,
+    "price_label": "250 PLN / 2760 UAH",
+    "image": "5147.webp",
+    "stock": { "S": 5, "M": 5, "L": 0, "XL": 5, "XXL": 0 }
+  },
+  {
+    "id": "stone-island-zip-dark-green-5149",
+    "title": "Stone Island Zip Hoodie — Dark Green",
+    "price_pln": 250,
+    "price_uah": 2760,
+    "price_label": "250 PLN / 2760 UAH",
+    "image": "5149.webp",
+    "stock": { "S": 5, "M": 5, "L": 5, "XL": 5, "XXL": 0 }
   }
 ]
