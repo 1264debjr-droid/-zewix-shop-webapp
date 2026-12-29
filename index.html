@@ -485,8 +485,8 @@
           <div class="title">${p.title}</div>
           <div class="sizes"></div>
           <div class="stock-line">${sizeStock > 0 ? `${p.color} · ${size} (${sizeStock} ${tr.pcs})` : `${p.color} · ${size} (${tr.none})`}</div>
-          <div class="price">${unitPrice} zł</div>
-          ${p.tiers.length > 1 ? `<div class="tiers">${p.tiers.map(tier => `<div class="tier"><b>${tier.qty} ${tr.pcs}</b><span>${tier.price} zł</span></div>`).join("")}</div>` : ""}
+               <div class="price">${unitPrice} zł <span style="opacity:.85;font-size:12px;">/ 2760 UAH</span></div>
+      ${p.tiers.length > 1 ? `<div class="tiers">${p.tiers.map(tier => `<div class="tier"><b>${tier.qty}</b> ${tr.pcs}<span>${tier.price} zł / 2760 UAH</span></div>`).join('')}</div>` : ''}
           <div class="action-slot"></div>
         `;
 
