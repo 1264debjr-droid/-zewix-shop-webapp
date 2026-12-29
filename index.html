@@ -1,635 +1,279 @@
-<!DOCTYPE html>
-<html lang="ru">
+<!doctype html>
+<html lang="pl">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
   <title>ZEWIX | SHOP | MODE.PL</title>
-  <script src="https://telegram.org/js/telegram-web-app.js"></script>
   <style>
     :root {
-      --bg: #0c0c0f;
-      --card: #15151b;
-      --card-2: #1c1c24;
-      --gold: #d4af37;
-      --gold-soft: rgba(212, 175, 55, 0.16);
-      --text: #f5f5f7;
-      --muted: #9a9aa6;
-      --border: rgba(255, 255, 255, 0.08);
+      --bg: #0f1115;
+      --card: #171a21;
+      --card-2: #1d212b;
+      --border: #2a303d;
+      --text: #f3f5f8;
+      --muted: #9aa3b2;
+      --gold: #f5b700;
+      --gold-soft: rgba(245, 183, 0, 0.14);
     }
     * { box-sizing: border-box; }
     body {
       margin: 0;
-      padding: 14px 12px 104px;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-family: system-ui, -apple-system, sans-serif;
       background: var(--bg);
       color: var(--text);
+      padding: 12px;
     }
-    .topbar {
+    .brand-tabs {
       display: flex;
-      justify-content: space-between;
-      align-items: center;
       gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 8px;
       margin-bottom: 10px;
-      padding: 11px 13px;
-      border-radius: 14px;
-      background: linear-gradient(135deg, #1b170e, #121216);
-      border: 1px solid rgba(212, 175, 55, 0.35);
     }
-    .brand { font-weight: 800; letter-spacing: 0.04em; font-size: 13px; color: var(--gold); white-space: nowrap; }
-    .top-actions { display: flex; align-items: center; gap: 6px; }
-    .lang-switch {
-      display: flex;
+    .tab-btn, .cat-btn {
       background: var(--card-2);
-      border: 1px solid var(--border);
-      border-radius: 999px;
-      padding: 2px;
-      gap: 2px;
-    }
-    .lang-btn {
-      border: none;
-      background: transparent;
-      color: var(--muted);
-      font-size: 10px;
-      font-weight: 800;
-      padding: 4px 6px;
-      border-radius: 999px;
-      cursor: pointer;
-    }
-    .lang-btn.active { background: var(--gold); color: #111; }
-    .cart-pill {
-      border: 1px solid rgba(212, 175, 55, 0.45);
-      background: var(--gold-soft);
-      color: var(--gold);
-      border-radius: 999px;
-      padding: 6px 10px;
-      font-size: 11px;
-      font-weight: 700;
-      cursor: pointer;
-      white-space: nowrap;
-    }
-    .toolbar { display: flex; gap: 8px; margin-bottom: 10px; }
-    .select {
-      flex: 1;
-      background: var(--card);
       color: var(--text);
       border: 1px solid var(--border);
       border-radius: 10px;
-      padding: 8px 10px;
-      font-size: 12px;
-    }
-    .cats { display: flex; gap: 7px; overflow-x: auto; padding-bottom: 8px; margin-bottom: 10px; }
-    .cat {
-      border: 1px solid var(--border);
-      background: var(--card);
-      color: var(--text);
-      padding: 6px 11px;
-      border-radius: 999px;
-      font-size: 12px;
-      white-space: nowrap;
+      padding: 8px 12px;
+      font-size: 13px;
+      font-weight: 600;
       cursor: pointer;
+      white-space: nowrap;
     }
-    .cat.active { background: var(--gold); color: #111; border-color: var(--gold); font-weight: 700; }
-    .meta-line { font-size: 12px; color: var(--muted); margin-bottom: 10px; font-weight: 700; }
-    .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+    .tab-btn.active, .cat-btn.active {
+      background: var(--gold-soft);
+      border-color: var(--gold);
+      color: var(--gold);
+    }
+    .catalog-layout {
+      display: grid;
+      grid-template-columns: 190px 1fr;
+      gap: 12px;
+      align-items: start;
+    }
+    .category-sidebar {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 8px;
+    }
+    .cat-btn {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      width: 100%;
+      text-align: left;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
     .item {
       background: var(--card);
       border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 10px;
+      border-radius: 12px;
+      padding: 8px;
       display: flex;
       flex-direction: column;
-      gap: 7px;
-      min-width: 0;
+      gap: 6px;
     }
     .thumb {
-      width: 100%;
-      aspect-ratio: 1 / 1;
-      border-radius: 11px;
-      background: var(--card-2);
-      border: 1px solid var(--border);
-      overflow: hidden;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      color: var(--muted);
-      font-size: 11px;
       position: relative;
+      aspect-ratio: 1 / 1;
+      border-radius: 8px;
+      overflow: hidden;
+      background: var(--card-2);
     }
     .thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
     .badge {
       position: absolute;
-      top: 7px;
-      left: 7px;
-      font-size: 9px;
-      font-weight: 800;
-      padding: 2px 6px;
-      border-radius: 6px;
-      background: rgba(12, 12, 15, 0.85);
+      top: 6px;
+      left: 6px;
+      background: rgba(0,0,0,0.72);
       color: var(--gold);
-      border: 1px solid rgba(212, 175, 55, 0.4);
+      font-size: 10px;
+      font-weight: 700;
+      padding: 3px 6px;
+      border-radius: 6px;
     }
-    .title { font-size: 12px; font-weight: 800; line-height: 1.25; }
-    .sizes { display: flex; flex-wrap: wrap; gap: 5px; }
+    .title { font-size: 13px; font-weight: 700; line-height: 1.25; }
+    .sizes { display: flex; flex-wrap: wrap; gap: 4px; }
     .sz-btn {
-      border: 1px solid var(--border);
       background: var(--card-2);
       color: var(--text);
+      border: 1px solid var(--border);
       border-radius: 7px;
       padding: 4px 7px;
       font-size: 11px;
       font-weight: 700;
       cursor: pointer;
-      line-height: 1.1;
     }
-    .sz-btn.active { background: var(--gold-soft); border-color: var(--gold); color: var(--gold); }
-    .sz-btn.out {
-      background: #23232b;
-      color: #777784;
-      border-color: rgba(255, 255, 255, 0.05);
-      text-decoration: line-through;
-      cursor: not-allowed;
+    .sz-btn.active {
+      background: var(--gold-soft);
+      border-color: var(--gold);
+      color: var(--gold);
     }
-    .stock-line { font-size: 11px; color: var(--muted); }
-    .price { font-size: 15px; font-weight: 800; color: var(--gold); }
-    .tiers { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px; }
-    .tier {
-      background: var(--card-2);
-      border: 1px solid var(--border);
-      border-radius: 7px;
-      padding: 4px 5px;
-      text-align: center;
-      line-height: 1.15;
-    }
-    .tier b { display: block; font-size: 9px; color: var(--muted); font-weight: 600; }
-    .tier span { font-size: 10px; font-weight: 700; color: var(--text); }
+    .sz-btn.out { opacity: 0.45; text-decoration: line-through; cursor: not-allowed; }
+    .price { font-size: 14px; font-weight: 800; color: var(--gold); margin-top: auto; }
+    .price span { color: var(--muted); font-size: 11px; font-weight: 600; }
     .add-btn {
-      margin-top: auto;
       width: 100%;
-      border: none;
-      border-radius: 10px;
       background: var(--gold);
       color: #111;
-      font-weight: 800;
-      font-size: 12px;
-      padding: 9px 8px;
-      cursor: pointer;
-    }
-    .add-btn:disabled { background: #2b2b35; color: var(--muted); cursor: not-allowed; }
-    .qty-row { margin-top: auto; display: flex; align-items: center; gap: 5px; }
-    .btn-q, .btn-del {
-      border: 1px solid var(--border);
-      background: var(--card-2);
-      color: var(--text);
-      border-radius: 8px;
-      height: 32px;
-      min-width: 32px;
+      border: 0;
+      border-radius: 9px;
+      padding: 8px;
       font-weight: 800;
       cursor: pointer;
     }
-    .btn-q:disabled { opacity: 0.35; cursor: not-allowed; }
-    .btn-q.gold { background: var(--gold); color: #111; border-color: var(--gold); }
-    .qty-val { flex: 1; text-align: center; font-size: 12px; font-weight: 800; }
-
-    .drawer {
-      position: fixed;
-      left: 0; right: 0; bottom: 64px;
-      max-height: 58vh;
-      overflow-y: auto;
-      background: #121218;
-      border-top: 1px solid rgba(212, 175, 55, 0.4);
-      padding: 12px 14px;
-      display: none;
-      z-index: 25;
+    @media (max-width: 720px) {
+      .catalog-layout { grid-template-columns: 1fr; }
+      .category-sidebar { flex-direction: row; overflow-x: auto; }
+      .cat-btn { width: auto; gap: 6px; }
     }
-    .drawer.open { display: block; }
-    .drawer-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; font-size: 13px; font-weight: 700; }
-    .cart-row { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 8px 0; border-bottom: 1px solid var(--border); font-size: 12px; }
-    .cart-sub { color: var(--muted); font-size: 10px; }
-
-    .footer {
-      position: fixed;
-      left: 0; right: 0; bottom: 0;
-      padding: 11px 14px;
-      background: rgba(12, 12, 15, 0.97);
-      border-top: 1px solid var(--border);
-      display: flex;
-      gap: 10px;
-      align-items: center;
-      z-index: 30;
-    }
-    .summary { flex: 1; font-size: 12px; cursor: pointer; }
-    .summary strong { color: var(--gold); font-size: 14px; }
-    .checkout {
-      border: none;
-      border-radius: 11px;
-      background: var(--gold);
-      color: #111;
-      font-weight: 800;
-      font-size: 13px;
-      padding: 10px 16px;
-      cursor: pointer;
-    }
-    .checkout:disabled { opacity: 0.45; cursor: not-allowed; }
   </style>
 </head>
 <body>
-  <div class="topbar">
-    <div class="brand">ZEWIX | MODE.PL</div>
-    <div class="top-actions">
-      <div class="lang-switch" id="langSwitch">
-        <button class="lang-btn" data-lang="ru" type="button">RU</button>
-        <button class="lang-btn" data-lang="en" type="button">EN</button>
-        <button class="lang-btn" data-lang="pl" type="button">PL</button>
-        <button class="lang-btn" data-lang="uk" type="button">UA</button>
-      </div>
-      <button class="cart-pill" id="topCartBtn" type="button">Корзина · 0</button>
-    </div>
-  </div>
-
-  <div class="toolbar">
-    <select class="select" id="sortSelect">
-      <option value="default" id="optDefault">Популярные</option>
-      <option value="price_asc" id="optAsc">Сначала дешевле</option>
-      <option value="price_desc" id="optDesc">Сначала дороже</option>
-    </select>
-  </div>
-
-  <div class="cats" id="cats"></div>
-  <div class="meta-line" id="countLine">0 товаров</div>
-  <div class="grid" id="grid"></div>
-
-  <div class="drawer" id="drawer">
-    <div class="drawer-head">
-      <span id="drawerTitle">Корзина</span>
-      <button class="btn-del" id="clearCartBtn" style="padding:0 10px;font-size:11px;" type="button">Очистить</button>
-    </div>
-    <div id="cartList"></div>
-  </div>
-
-  <div class="footer">
-    <div class="summary" id="summary">Корзина пуста</div>
-    <button class="checkout" id="checkoutBtn" disabled>Оформить</button>
+  <div id="brand-tabs" class="brand-tabs"></div>
+  <div class="catalog-layout">
+    <aside id="category-sidebar" class="category-sidebar"></aside>
+    <main id="catalog" class="grid"></main>
   </div>
 
   <script>
-    const tg = window.Telegram?.WebApp;
-    if (tg) { tg.ready(); tg.expand(); }
+    const BRANDS = [
+      { id: "all", label: "Все отделы" },
+      { id: "stone-island", label: "Stone Island" }
+    ];
 
-    const I18N = {
-      ru: {
-        cart: "Корзина",
-        cartEmpty: "Корзина пуста",
-        clear: "Очистить",
-        checkout: "Оформить",
-        sortDefault: "Популярные",
-        sortAsc: "Сначала дешевле",
-        sortDesc: "Сначала дороже",
-        all: "Все",
-        itemsCount: n => `${n} товаров`,
-        inStock: "В НАЛИЧИИ",
-        outOfStock: "НЕТ В НАЛИЧИИ",
-        addToCart: "В корзину",
-        noPhoto: "Нет фото",
-        pcs: "шт.",
-        none: "нет",
-        openInTg: "Открой витрину внутри Telegram-бота, чтобы отправить заказ.",
-        cats: {
-          sets: "Костюмы", jackets: "Куртки", hoodies: "Худи",
-          sweaters: "Свитеры", pants: "Штаны", accessories: "Аксессуары", shoes: "Обувь", other: "Другое"
-        }
-      },
-      en: {
-        cart: "Cart",
-        cartEmpty: "Cart is empty",
-        clear: "Clear",
-        checkout: "Checkout",
-        sortDefault: "Popular",
-        sortAsc: "Price: low to high",
-        sortDesc: "Price: high to low",
-        all: "All",
-        itemsCount: n => `${n} items`,
-        inStock: "IN STOCK",
-        outOfStock: "OUT OF STOCK",
-        addToCart: "Add to cart",
-        noPhoto: "No photo",
-        pcs: "pcs",
-        none: "out",
-        openInTg: "Open the store inside the Telegram bot to place an order.",
-        cats: {
-          sets: "Tracksuits", jackets: "Jackets", hoodies: "Hoodies",
-          sweaters: "Sweaters", pants: "Pants", accessories: "Accessories", shoes: "Shoes", other: "Other"
-        }
-      },
-      pl: {
-        cart: "Koszyk",
-        cartEmpty: "Koszyk jest pusty",
-        clear: "Wyczyść",
-        checkout: "Zamów",
-        sortDefault: "Popularne",
-        sortAsc: "Od najtańszych",
-        sortDesc: "Od najdroższych",
-        all: "Wszystkie",
-        itemsCount: n => `${n} produktów`,
-        inStock: "DOSTĘPNE",
-        outOfStock: "BRAK",
-        addToCart: "Do koszyka",
-        noPhoto: "Brak zdjęcia",
-        pcs: "szt.",
-        none: "brak",
-        openInTg: "Otwórz sklep w bocie Telegram, aby złożyć zamówienie.",
-        cats: {
-          sets: "Komplety", jackets: "Kurtki", hoodies: "Bluzy",
-          sweaters: "Swetry", pants: "Spodnie", accessories: "Akcesoria", shoes: "Buty", other: "Inne"
-        }
-      },
-      uk: {
-        cart: "Кошик",
-        cartEmpty: "Кошик порожній",
-        clear: "Очистити",
-        checkout: "Оформити",
-        sortDefault: "Популярні",
-        sortAsc: "Спочатку дешевші",
-        sortDesc: "Спочатку дорожчі",
-        all: "Всі",
-        itemsCount: n => `${n} товарів`,
-        inStock: "В НАЯВНОСТІ",
-        outOfStock: "НЕМАЄ В НАЯВНОСТІ",
-        addToCart: "У кошик",
-        noPhoto: "Немає фото",
-        pcs: "шт.",
-        none: "немає",
-        openInTg: "Відкрий вітрину всередині Telegram-бота, щоб оформити замовлення.",
-        cats: {
-          sets: "Костюми", jackets: "Куртки", hoodies: "Худі",
-          sweaters: "Светри", pants: "Штани", accessories: "Аксесуари", shoes: "Взуття", other: "Інше"
-        }
-      }
-    };
+    const CATEGORIES = [
+      { id: "all", label: "Всё" },
+      { id: "jackets", label: "Куртки" },
+      { id: "hoodies", label: "Кофты / Зипки" },
+      { id: "pants", label: "Штаны / Низ" },
+      { id: "sets", label: "Комплекты" },
+      { id: "accessories", label: "Аксессуары" }
+    ];
 
-    let lang = localStorage.getItem("zewix_lang") || "ru";
-    if (!I18N[lang]) lang = "ru";
-    const t = () => I18N[lang];
-
-    let products = [];
-    let activeCatKey = "all";
-    let sortMode = "default";
-    let drawerOpen = false;
+    let allProducts = [];
+    let activeBrand = "all";
+    let activeCategory = "all";
     const selectedSize = {};
     const cart = {};
 
-    function normalize(raw, i) {
-      const catKey = raw.category || raw.cat || "other";
-      const basePrice = Number(raw.price_pln ?? raw.price ?? 0);
-      const stockMap = (raw.stock && typeof raw.stock === "object") ? raw.stock : null;
-      const sizes = stockMap
-        ? Object.keys(stockMap)
-        : (Array.isArray(raw.sizes) && raw.sizes.length ? raw.sizes : ["ONE SIZE"]);
-      const tiers = Array.isArray(raw.tiers) && raw.tiers.length
-        ? raw.tiers.slice().sort((a, b) => a.qty - b.qty)
-        : [{ qty: 1, price: basePrice }];
+    function totalStock(p) {
+      return Object.values(p.stock || {}).reduce((a, b) => a + (Number(b) || 0), 0);
+    }
 
-      const stock = {};
-      sizes.forEach(s => {
-        stock[s] = stockMap ? Math.max(0, Number(stockMap[s] ?? 0)) : 99;
+    function renderFilters() {
+      const brandBox = document.getElementById("brand-tabs");
+      const catBox = document.getElementById("category-sidebar");
+
+      brandBox.innerHTML = BRANDS.map(b =>
+        `<button class="tab-btn ${b.id === activeBrand ? "active" : ""}" data-brand="${b.id}">${b.label}</button>`
+      ).join("");
+
+      const pool = activeBrand === "all"
+        ? allProducts
+        : allProducts.filter(p => (p.brand || "stone-island") === activeBrand);
+
+      catBox.innerHTML = CATEGORIES.map(c => {
+        const count = c.id === "all"
+          ? pool.length
+          : pool.filter(p => (p.category || "hoodies") === c.id).length;
+        return `<button class="cat-btn ${c.id === activeCategory ? "active" : ""}" data-cat="${c.id}"><span>${c.label}</span><b>${count}</b></button>`;
+      }).join("");
+
+      brandBox.querySelectorAll("[data-brand]").forEach(btn => {
+        btn.onclick = () => {
+          activeBrand = btn.dataset.brand;
+          activeCategory = "all";
+          renderAll();
+        };
       });
-      const totalStock = Object.values(stock).reduce((a, b) => a + b, 0);
 
-      return {
-        id: String(raw.id ?? i + 1),
-        title: raw.title || raw.name || "Item",
-        catKey,
-        color: raw.color || "чёрный",
-        basePrice,
-        sizes,
-        stock,
-        totalStock,
-        tiers,
-        image: raw.image || ""
-      };
-    }
-
-    function unitPriceForQty(product, qty) {
-      let price = product.basePrice;
-      for (const tier of product.tiers) {
-        if (qty >= tier.qty) price = Number(tier.price);
-      }
-      return price;
-    }
-
-    function setQty(key, product, size, nextQty) {
-      const maxQty = product.stock[size] ?? 0;
-      const clamped = Math.max(0, Math.min(nextQty, maxQty));
-      if (clamped <= 0) {
-        delete cart[key];
-      } else {
-        cart[key] = { key, id: product.id, title: product.title, size, variant: `${product.color} · ${size}`, qty: clamped, product };
-      }
-      renderGrid();
-      renderFooter();
-    }
-
-    function applyStaticText() {
-      const tr = t();
-      document.documentElement.lang = lang;
-      document.getElementById("optDefault").textContent = tr.sortDefault;
-      document.getElementById("optAsc").textContent = tr.sortAsc;
-      document.getElementById("optDesc").textContent = tr.sortDesc;
-      document.getElementById("drawerTitle").textContent = tr.cart;
-      document.getElementById("clearCartBtn").textContent = tr.clear;
-      document.getElementById("checkoutBtn").textContent = tr.checkout;
-      document.querySelectorAll(".lang-btn").forEach(btn => {
-        btn.classList.toggle("active", btn.dataset.lang === lang);
+      catBox.querySelectorAll("[data-cat]").forEach(btn => {
+        btn.onclick = () => {
+          activeCategory = btn.dataset.cat;
+          renderCatalog();
+        };
       });
     }
 
-    function renderCats() {
-      const tr = t();
-      const keys = ["all", ...Array.from(new Set(products.map(p => p.catKey)))];
-      const el = document.getElementById("cats");
-      el.innerHTML = "";
-      keys.forEach(k => {
-        const b = document.createElement("button");
-        b.className = "cat" + (k === activeCatKey ? " active" : "");
-        b.textContent = k === "all" ? tr.all : (tr.cats[k] || k);
-        b.onclick = () => { activeCatKey = k; renderCats(); renderGrid(); };
-        el.appendChild(b);
+    function renderCatalog() {
+      const root = document.getElementById("catalog");
+      const list = allProducts.filter(p => {
+        const brandOk = activeBrand === "all" || (p.brand || "stone-island") === activeBrand;
+        const catOk = activeCategory === "all" || (p.category || "hoodies") === activeCategory;
+        return brandOk && catOk;
       });
-    }
 
-    function renderGrid() {
-      const tr = t();
-      const el = document.getElementById("grid");
-      let list = products.filter(p => activeCatKey === "all" || p.catKey === activeCatKey);
-      if (sortMode === "price_asc") list = list.slice().sort((a, b) => a.basePrice - b.basePrice);
-      if (sortMode === "price_desc") list = list.slice().sort((a, b) => b.basePrice - a.basePrice);
-
-      document.getElementById("countLine").textContent = tr.itemsCount(list.length);
-      el.innerHTML = "";
-
+      root.innerHTML = "";
       list.forEach(p => {
-        const firstAvailable = p.sizes.find(s => (p.stock[s] ?? 0) > 0) || p.sizes[0];
-        const size = selectedSize[p.id] || firstAvailable;
-        const sizeStock = p.stock[size] ?? 0;
-        const key = `${p.id}__${size}`;
-        const curQty = cart[key]?.qty || 0;
-        const unitPrice = unitPriceForQty(p, Math.max(1, curQty));
-        const badgeText = p.totalStock > 0 ? tr.inStock : tr.outOfStock;
+        const sizes = Object.keys(p.stock || { S: 0, M: 0, L: 0, XL: 0, XXL: 0 });
+        const firstAvail = sizes.find(s => (p.stock[s] || 0) > 0) || sizes[0];
+        const size = selectedSize[p.id] || firstAvail;
+        selectedSize[p.id] = size;
+
+        const pricePln = p.price_pln ?? 250;
+        const priceUah = p.price_uah ?? 2760;
 
         const card = document.createElement("div");
         card.className = "item";
         card.innerHTML = `
           <div class="thumb">
-            <span class="badge">${badgeText}</span>
-            ${p.image ? `<img src="${p.image}" alt="${p.title}" loading="lazy" />` : tr.noPhoto}
+            <span class="badge">${totalStock(p) > 0 ? "В НАЛИЧИИ" : "НЕТ"}</span>
+            <img src="${p.image}" alt="${p.title}" loading="lazy" />
           </div>
           <div class="title">${p.title}</div>
           <div class="sizes"></div>
-          <div class="stock-line">${sizeStock > 0 ? `${p.color} · ${size} (${sizeStock} ${tr.pcs})` : `${p.color} · ${size} (${tr.none})`}</div>
-               <div class="price">${unitPrice} zł <span style="opacity:.85;font-size:12px;">/ 2760 UAH</span></div>
-      ${p.tiers.length > 1 ? `<div class="tiers">${p.tiers.map(tier => `<div class="tier"><b>${tier.qty}</b> ${tr.pcs}<span>${tier.price} zł / 2760 UAH</span></div>`).join('')}</div>` : ''}
-          <div class="action-slot"></div>
+          <div class="price">${pricePln} PLN <span>/ ${priceUah} UAH</span></div>
+          <button class="add-btn" type="button">В корзину</button>
         `;
 
-        const img = card.querySelector(".thumb img");
-        if (img) img.onerror = () => { img.replaceWith(tr.noPhoto); };
-
         const sizesEl = card.querySelector(".sizes");
-        p.sizes.forEach(s => {
-          const cnt = p.stock[s] ?? 0;
+        sizes.forEach(s => {
+          const cnt = Number(p.stock[s] || 0);
           const btn = document.createElement("button");
           btn.type = "button";
-          btn.className = "sz-btn" + (cnt <= 0 ? " out" : (s === size ? " active" : ""));
-          btn.textContent = cnt > 0 ? s : `${s} ✕`;
+          btn.className = "sz-btn" + (cnt <= 0 ? " out" : "") + (s === size ? " active" : "");
+          btn.textContent = s;
           btn.disabled = cnt <= 0;
           btn.onclick = () => {
-            if (cnt <= 0) return;
             selectedSize[p.id] = s;
-            renderGrid();
+            renderCatalog();
           };
           sizesEl.appendChild(btn);
         });
 
-        const slot = card.querySelector(".action-slot");
-        if (sizeStock <= 0) {
-          slot.innerHTML = `<button class="add-btn" type="button" disabled>${tr.outOfStock}</button>`;
-        } else if (curQty > 0) {
-          slot.innerHTML = `
-            <div class="qty-row">
-              <button class="btn-q dec" type="button">−</button>
-              <div class="qty-val">${curQty}</div>
-              <button class="btn-q gold inc" type="button" ${curQty >= sizeStock ? "disabled" : ""}>+</button>
-              <button class="btn-del del" type="button">×</button>
-            </div>
-          `;
-          slot.querySelector(".dec").onclick = () => setQty(key, p, size, curQty - 1);
-          slot.querySelector(".inc").onclick = () => setQty(key, p, size, curQty + 1);
-          slot.querySelector(".del").onclick = () => setQty(key, p, size, 0);
-        } else {
-          slot.innerHTML = `<button class="add-btn" type="button">${tr.addToCart}</button>`;
-          slot.querySelector(".add-btn").onclick = () => setQty(key, p, size, 1);
-        }
-
-        el.appendChild(card);
-      });
-    }
-
-    function cartSummary() {
-      const items = Object.values(cart).filter(x => x.qty > 0).map(x => {
-        const unitPrice = unitPriceForQty(x.product, x.qty);
-        return { id: x.id, name: x.title, size: x.size, variant: x.variant, qty: x.qty, price: unitPrice, total: unitPrice * x.qty, key: x.key };
-      });
-      const qtySum = items.reduce((s, x) => s + x.qty, 0);
-      const sum = items.reduce((s, x) => s + x.total, 0);
-      return { items, qtySum, sum };
-    }
-
-    function renderFooter() {
-      const tr = t();
-      const { items, qtySum, sum } = cartSummary();
-      document.getElementById("topCartBtn").textContent = `${tr.cart} · ${qtySum}`;
-      const summary = document.getElementById("summary");
-      const btn = document.getElementById("checkoutBtn");
-      const drawer = document.getElementById("drawer");
-      const listEl = document.getElementById("cartList");
-
-      if (!items.length) {
-        drawerOpen = false;
-        drawer.classList.remove("open");
-        summary.innerHTML = tr.cartEmpty;
-        btn.disabled = true;
-        return;
-      }
-
-      summary.innerHTML = `${qtySum} ${tr.pcs} · <strong>${sum} zł</strong> ${drawerOpen ? "▾" : "▴"}`;
-      btn.disabled = false;
-      drawer.classList.toggle("open", drawerOpen);
-      listEl.innerHTML = items.map(x => `
-        <div class="cart-row">
-          <div>
-            <div>${x.name}</div>
-            <div class="cart-sub">${x.variant} · ${x.price} zł/${tr.pcs}</div>
-          </div>
-          <div class="qty-row" style="margin:0;">
-            <button class="btn-q" data-k="${x.key}" data-a="dec" type="button">−</button>
-            <div class="qty-val" style="min-width:20px;">${x.qty}</div>
-            <button class="btn-q gold" data-k="${x.key}" data-a="inc" type="button" ${x.qty >= (x.product?.stock?.[x.size] ?? 99) ? "disabled" : ""}>+</button>
-            <button class="btn-del" data-k="${x.key}" data-a="del" type="button">×</button>
-          </div>
-        </div>
-      `).join("");
-
-      listEl.querySelectorAll("button").forEach(b => {
-        const entry = cart[b.dataset.k];
-        if (!entry) return;
-        const a = b.dataset.a;
-        b.onclick = () => {
-          if (a === "dec") setQty(entry.key, entry.product, entry.size, entry.qty - 1);
-          if (a === "inc") setQty(entry.key, entry.product, entry.size, entry.qty + 1);
-          if (a === "del") setQty(entry.key, entry.product, entry.size, 0);
+        card.querySelector(".add-btn").onclick = () => {
+          const key = `${p.id}__${selectedSize[p.id]}`;
+          cart[key] = (cart[key] || 0) + 1;
+          if (window.Telegram?.WebApp?.HapticFeedback) {
+            window.Telegram.WebApp.HapticFeedback.impactOccurred("light");
+          }
         };
+
+        root.appendChild(card);
       });
     }
 
-    document.querySelectorAll(".lang-btn").forEach(btn => {
-      btn.onclick = () => {
-        lang = btn.dataset.lang;
-        localStorage.setItem("zewix_lang", lang);
-        applyStaticText();
-        renderCats();
-        renderGrid();
-        renderFooter();
-      };
-    });
+    function renderAll() {
+      renderFilters();
+      renderCatalog();
+    }
 
-    document.getElementById("sortSelect").onchange = e => { sortMode = e.target.value; renderGrid(); };
-    document.getElementById("topCartBtn").onclick = () => { if (cartSummary().items.length) { drawerOpen = !drawerOpen; renderFooter(); } };
-    document.getElementById("summary").onclick = () => { if (cartSummary().items.length) { drawerOpen = !drawerOpen; renderFooter(); } };
-    document.getElementById("clearCartBtn").onclick = () => { Object.keys(cart).forEach(k => delete cart[k]); renderGrid(); renderFooter(); };
-    document.getElementById("checkoutBtn").onclick = () => {
-      const { items, sum } = cartSummary();
-      if (!items.length) return;
-      const payload = JSON.stringify({ items, total_pln: sum, lang });
-      if (tg && typeof tg.sendData === "function") tg.sendData(payload);
-      else alert(t().openInTg);
-    };
-
-    window.addEventListener("load", async () => {
-      applyStaticText();
-      try {
-        const res = await fetch(`./products.json?v=${Date.now()}`, { cache: "no-store" });
-        const raw = await res.json();
-        products = (Array.isArray(raw) ? raw : []).filter(x => Number(x.price_pln ?? x.price ?? 0) > 0).map(normalize);
-      } catch (e) {
-        console.error("[ZEWIX] products.json error:", e);
-        products = [];
-      }
-      products.forEach(p => {
-        selectedSize[p.id] = p.sizes.find(s => (p.stock[s] ?? 0) > 0) || p.sizes[0];
+    fetch(`./products.json?v=${Date.now()}`)
+      .then(r => r.json())
+      .then(data => {
+        allProducts = Array.isArray(data) ? data : [];
+        renderAll();
       });
-      renderCats();
-      renderGrid();
-      renderFooter();
-    });
   </script>
 </body>
 </html>
