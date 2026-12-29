@@ -5,7 +5,7 @@
     "category": "hoodies",
     "color": "коричневый",
     "price_pln": 220,
-     "price_uah"1760,
+    "price_uah": 1760,
     "image": "./5113.webp",
     "stock": { "S": 5, "M": 5, "L": 0, "XL": 5 }
   },
