@@ -204,7 +204,7 @@
     "title": "Stone Island Sweatshirt — Sky Blue",
     "price_pln": 220,
     "price_label": "220 PLN",
-    "image": "si-sweat-sky-blue.webp",
+    "image": "photo_1_2026-12-30_16-51-38.jpg",
     "stock": { "S": 0, "M": 0, "L": 0, "XL": 0, "XXL": 0 }
   },
   {
@@ -214,7 +214,7 @@
     "title": "Stone Island Sweatshirt — White",
     "price_pln": 220,
     "price_label": "220 PLN",
-    "image": "si-sweat-white.webp",
+    "image": "photo_2_2026-12-30_16-51-38.jpg",
     "stock": { "S": 0, "M": 5, "L": 5, "XL": 5, "XXL": 5 }
   },
   {
@@ -224,7 +224,7 @@
     "title": "Stone Island Sweatshirt — Mint",
     "price_pln": 220,
     "price_label": "220 PLN",
-    "image": "si-sweat-mint.webp",
+    "image": "photo_3_2026-12-30_16-51-38.jpg",
     "stock": { "S": 5, "M": 5, "L": 5, "XL": 5, "XXL": 0 }
   },
   {
@@ -234,7 +234,7 @@
     "title": "Stone Island Sweatshirt — Pink",
     "price_pln": 220,
     "price_label": "220 PLN",
-    "image": "si-sweat-pink.webp",
+    "image": "photo_4_2026-12-30_16-51-38.jpg",
     "stock": { "S": 5, "M": 5, "L": 5, "XL": 5, "XXL": 0 }
   },
   {
@@ -244,7 +244,7 @@
     "title": "Stone Island Sweatshirt — Light Gray",
     "price_pln": 220,
     "price_label": "220 PLN",
-    "image": "si-sweat-light-gray.webp",
+    "image": "photo_5_2026-12-30_16-51-38.jpg",
     "stock": { "S": 5, "M": 0, "L": 0, "XL": 5, "XXL": 0 }
   },
   {
@@ -254,7 +254,7 @@
     "title": "Stone Island Sweatshirt — Anthracite",
     "price_pln": 220,
     "price_label": "220 PLN",
-    "image": "si-sweat-anthracite.webp",
+    "image": "photo_6_2026-12-30_16-51-38.jpg",
     "stock": { "S": 5, "M": 5, "L": 5, "XL": 5, "XXL": 0 }
   },
   {
@@ -264,7 +264,7 @@
     "title": "Stone Island Sweatshirt — Violet",
     "price_pln": 220,
     "price_label": "220 PLN",
-    "image": "si-sweat-violet.webp",
+    "image": "photo_7_2026-12-30_16-51-38.jpg",
     "stock": { "S": 5, "M": 5, "L": 5, "XL": 5, "XXL": 0 }
   },
   {
@@ -274,7 +274,7 @@
     "title": "Stone Island Sweatshirt — Beige Ghost",
     "price_pln": 220,
     "price_label": "220 PLN",
-    "image": "si-sweat-beige-ghost.webp",
+    "image": "photo_8_2026-12-30_16-51-38.jpg",
     "stock": { "S": 5, "M": 5, "L": 0, "XL": 0, "XXL": 0 }
   },
   {
@@ -284,7 +284,7 @@
     "title": "Stone Island Sweatshirt — Beige",
     "price_pln": 220,
     "price_label": "220 PLN",
-    "image": "si-sweat-beige.webp",
+    "image": "photo_9_2026-12-30_16-51-38.jpg",
     "stock": { "S": 5, "M": 5, "L": 5, "XL": 5, "XXL": 0 }
   },
   {
@@ -294,7 +294,7 @@
     "title": "Stone Island Sweatshirt — White Ghost",
     "price_pln": 220,
     "price_label": "220 PLN",
-    "image": "si-sweat-white-ghost.webp",
+    "image": "photo_10_2026-12-30_16-51-38.jpg",
     "stock": { "S": 0, "M": 5, "L": 5, "XL": 5, "XXL": 5 }
   },
   {
@@ -304,7 +304,7 @@
     "title": "Stone Island Sweatshirt — Black",
     "price_pln": 220,
     "price_label": "220 PLN",
-    "image": "si-sweat-black.webp",
+    "image": "photo_11_2026-12-30_16-51-38.jpg",
     "stock": { "S": 5, "M": 5, "L": 5, "XL": 5, "XXL": 5 }
   },
   {
@@ -314,7 +314,7 @@
     "title": "Stone Island Sweatshirt — Black Ghost",
     "price_pln": 220,
     "price_label": "220 PLN",
-    "image": "si-sweat-black-ghost.webp",
+    "image": "photo_12_2026-12-30_16-51-38.jpg",
     "stock": { "S": 5, "M": 5, "L": 5, "XL": 5, "XXL": 0 }
   },
   {
@@ -324,7 +324,7 @@
     "title": "Stone Island Sweatshirt — Graphite",
     "price_pln": 220,
     "price_label": "220 PLN",
-    "image": "si-sweat-graphite.webp",
+    "image": "photo_13_2026-12-30_16-51-38.jpg",
     "stock": { "S": 5, "M": 0, "L": 0, "XL": 5, "XXL": 0 }
   }
 ]
