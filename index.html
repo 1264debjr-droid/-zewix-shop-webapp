@@ -153,8 +153,9 @@
 
     const CATEGORIES = [
       { id: "all", label: "Всё" },
+      { id: "hoodies", label: "Зип-худи" },
+      { id: "sweaters", label: "Без капюшона" },
       { id: "jackets", label: "Куртки" },
-      { id: "hoodies", label: "Кофты / Зипки" },
       { id: "pants", label: "Штаны / Низ" },
       { id: "sets", label: "Комплекты" },
       { id: "accessories", label: "Аксессуары" }
@@ -220,8 +221,10 @@
         const size = selectedSize[p.id] || firstAvail;
         selectedSize[p.id] = size;
 
-        const pricePln = p.price_pln ?? 250;
-        const priceUah = p.price_uah ?? 2760;
+        const pricePln = p.price_pln ?? (p.category === "sweaters" ? 220 : 250);
+        const priceHtml = p.price_uah
+          ? `${pricePln} PLN <span>/ ${p.price_uah} UAH</span>`
+          : `${pricePln} PLN`;
 
         const card = document.createElement("div");
         card.className = "item";
@@ -232,7 +235,7 @@
           </div>
           <div class="title">${p.title}</div>
           <div class="sizes"></div>
-          <div class="price">${pricePln} PLN <span>/ ${priceUah} UAH</span></div>
+          <div class="price">${priceHtml}</div>
           <button class="add-btn" type="button">В корзину</button>
         `;
 
